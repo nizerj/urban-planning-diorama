@@ -1,12 +1,230 @@
 import { CityGrid, TILE_DEFS } from './grid.js';
 import { DeterministicRng } from './prng.js';
+import {
+  BATTERY_ROUNDTRIP_EFFICIENCY,
+  WeatherVariabilityModel,
+  classifyTileLoadTier,
+  dispatchMeritOrderPower,
+} from './power.js';
+import {
+  CommodityLedger,
+  computeMaterialsAndGoodsStep,
+  computeMunicipalBudgetStep,
+  computeWaterStep,
+} from './economy.js';
+
+const ZONE_TYPES = new Set(['residential', 'commercial', 'industrial', 'warehouse']);
+const ORTHOGONAL_OFFSETS = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+];
+
+function distanceToAccessibilityScore(distance) {
+  if (distance === null || !Number.isFinite(distance)) {
+    return 0;
+  }
+  return 1 / (1 + Math.max(0, distance - 2) / 10);
+}
 
 /**
- * Fixed-timestep colony simulation with aggregate clean-power and goods balance.
+ * Computes BFS road-connectivity and freight/commute accessibility scores
+ * from residential/industrial tiles to warehouses/commercial zones (and vice versa).
+ */
+export function computeRoadAccessibility(grid) {
+  const { width, height, tiles } = grid;
+  const totalTiles = tiles.length;
+
+  function bfsFromTargets(targetTypeSet) {
+    const dist = new Int32Array(totalTiles).fill(-1);
+    const queue = [];
+    let head = 0;
+
+    for (let i = 0; i < totalTiles; i += 1) {
+      const tile = tiles[i];
+      if (!targetTypeSet.has(tile.type)) continue;
+      for (const [dx, dy] of ORTHOGONAL_OFFSETS) {
+        const nx = tile.x + dx;
+        const ny = tile.y + dy;
+        if (!grid.inBounds(nx, ny)) continue;
+        const nIdx = ny * width + nx;
+        if (tiles[nIdx].type === 'road' && dist[nIdx] === -1) {
+          dist[nIdx] = 1;
+          queue.push(nIdx);
+        }
+      }
+    }
+
+    while (head < queue.length) {
+      const curIdx = queue[head++];
+      const curTile = tiles[curIdx];
+      const nextDist = dist[curIdx] + 1;
+      for (const [dx, dy] of ORTHOGONAL_OFFSETS) {
+        const nx = curTile.x + dx;
+        const ny = curTile.y + dy;
+        if (!grid.inBounds(nx, ny)) continue;
+        const nIdx = ny * width + nx;
+        if (tiles[nIdx].type === 'road' && dist[nIdx] === -1) {
+          dist[nIdx] = nextDist;
+          queue.push(nIdx);
+        }
+      }
+    }
+
+    return dist;
+  }
+
+  function minRoadHopDistance(tile, roadDist) {
+    let best = null;
+    for (const [dx, dy] of ORTHOGONAL_OFFSETS) {
+      const nx = tile.x + dx;
+      const ny = tile.y + dy;
+      if (!grid.inBounds(nx, ny)) continue;
+      const nIdx = ny * width + nx;
+      if (tiles[nIdx].type === 'road' && roadDist[nIdx] !== -1) {
+        const totalDist = roadDist[nIdx] + 1;
+        if (best === null || totalDist < best) {
+          best = totalDist;
+        }
+      }
+    }
+    return best;
+  }
+
+  let hasCommercial = false;
+  let hasWarehouse = false;
+  let hasResidential = false;
+  let hasIndustrial = false;
+  for (const tile of tiles) {
+    if (tile.type === 'commercial') hasCommercial = true;
+    else if (tile.type === 'warehouse') hasWarehouse = true;
+    else if (tile.type === 'residential') hasResidential = true;
+    else if (tile.type === 'industrial') hasIndustrial = true;
+  }
+
+  const distToCommercial = bfsFromTargets(new Set(['commercial']));
+  const distToWarehouse = bfsFromTargets(new Set(['warehouse']));
+  const distToResidential = bfsFromTargets(new Set(['residential']));
+  const distToIndustrial = bfsFromTargets(new Set(['industrial']));
+
+  const tileScores = new Float64Array(totalTiles);
+  let commuteWeightSum = 0;
+  let commuteWeightedScore = 0;
+  let freightWeightSum = 0;
+  let freightWeightedScore = 0;
+  let overallWeightSum = 0;
+  let overallWeightedScore = 0;
+  let connectedZoneCount = 0;
+  let totalZoneCount = 0;
+
+  for (let i = 0; i < totalTiles; i += 1) {
+    const tile = tiles[i];
+    if (!ZONE_TYPES.has(tile.type)) {
+      tile.roadConnected = false;
+      tile.accessibility = 0;
+      tileScores[i] = 0;
+      continue;
+    }
+
+    totalZoneCount += 1;
+    let score = 0;
+
+    if (tile.type === 'residential') {
+      const dComm = minRoadHopDistance(tile, distToCommercial);
+      const dWare = minRoadHopDistance(tile, distToWarehouse);
+      const commScore = distanceToAccessibilityScore(dComm);
+      const wareScore = distanceToAccessibilityScore(dWare);
+
+      if (hasCommercial && hasWarehouse) {
+        score = 0.75 * commScore + 0.25 * wareScore;
+      } else if (hasCommercial) {
+        score = commScore;
+      } else if (hasWarehouse) {
+        score = wareScore;
+      }
+
+      const commuteMetric = hasCommercial ? commScore : wareScore;
+      commuteWeightSum += tile.level;
+      commuteWeightedScore += commuteMetric * tile.level;
+    } else if (tile.type === 'industrial') {
+      const dWare = minRoadHopDistance(tile, distToWarehouse);
+      const dComm = minRoadHopDistance(tile, distToCommercial);
+      let bestFreightDist = null;
+      if (dWare !== null && dComm !== null) {
+        bestFreightDist = Math.min(dWare, dComm);
+      } else {
+        bestFreightDist = dWare ?? dComm;
+      }
+      score = distanceToAccessibilityScore(bestFreightDist);
+
+      freightWeightSum += tile.level;
+      freightWeightedScore += score * tile.level;
+    } else if (tile.type === 'commercial') {
+      const dRes = minRoadHopDistance(tile, distToResidential);
+      const dInd = minRoadHopDistance(tile, distToIndustrial);
+      const resScore = distanceToAccessibilityScore(dRes);
+      const indScore = distanceToAccessibilityScore(dInd);
+      if (hasResidential && hasIndustrial) {
+        score = 0.65 * resScore + 0.35 * indScore;
+      } else if (hasResidential) {
+        score = resScore;
+      } else if (hasIndustrial) {
+        score = indScore;
+      }
+    } else if (tile.type === 'warehouse') {
+      const dInd = minRoadHopDistance(tile, distToIndustrial);
+      const dRes = minRoadHopDistance(tile, distToResidential);
+      const indScore = distanceToAccessibilityScore(dInd);
+      const resScore = distanceToAccessibilityScore(dRes);
+      if (hasIndustrial && hasResidential) {
+        score = 0.65 * indScore + 0.35 * resScore;
+      } else if (hasIndustrial) {
+        score = indScore;
+      } else if (hasResidential) {
+        score = resScore;
+      }
+    }
+
+    const roundedScore = Number(score.toFixed(4));
+    tileScores[i] = score;
+    tile.accessibility = roundedScore;
+    tile.roadConnected = score > 0;
+    if (tile.roadConnected) {
+      connectedZoneCount += 1;
+    }
+
+    overallWeightSum += tile.level;
+    overallWeightedScore += score * tile.level;
+  }
+
+  const commuteScore =
+    commuteWeightSum > 0 ? Number((commuteWeightedScore / commuteWeightSum).toFixed(4)) : 0;
+  const freightScore =
+    freightWeightSum > 0 ? Number((freightWeightedScore / freightWeightSum).toFixed(4)) : 0;
+  const overallScore =
+    overallWeightSum > 0 ? Number((overallWeightedScore / overallWeightSum).toFixed(4)) : 0;
+  const roadConnectivityRatio =
+    totalZoneCount > 0 ? Number((connectedZoneCount / totalZoneCount).toFixed(4)) : 0;
+
+  return {
+    tileScores,
+    commuteScore,
+    freightScore,
+    overallScore,
+    roadConnectivityRatio,
+    connectedZoneCount,
+    totalZoneCount,
+  };
+}
+
+/**
+ * Fixed-timestep colony simulation with clean-grid merit-order power dispatch,
+ * multi-commodity conservation ledger, and BFS road-connectivity accessibility.
  * Each tick represents 1 simulated hour (24 ticks = 1 day).
  */
 export class ColonySimulation {
-  constructor({ grid, seed = 2026, ticksPerDay = 24 } = {}) {
+  constructor({ grid, seed = 2026, ticksPerDay = 24, initialCredits = 1000 } = {}) {
     if (!(grid instanceof CityGrid)) {
       throw new Error('ColonySimulation requires a CityGrid instance');
     }
@@ -19,9 +237,51 @@ export class ColonySimulation {
     const initialCapacities = this.computeCapacities();
     this.batteryStoredMwh = Number((initialCapacities.batteryCapacityMwh * 0.5).toFixed(3));
     this.warehouseStoredGoods = Number((initialCapacities.goodsCapacity * 0.4).toFixed(3));
+    this.cleanWaterStoredM3 = Number((initialCapacities.cleanWaterCapacityM3 * 0.5).toFixed(3));
+    this.rawMaterialsStored = Number((initialCapacities.rawMaterialsCapacity * 0.4).toFixed(3));
+    this.municipalCredits = Number(initialCredits);
     this.population = Math.round(initialCapacities.housingCapacity * 0.75);
+
+    this.weather = new WeatherVariabilityModel();
+    this.ledger = new CommodityLedger({
+      powerMwh: this.batteryStoredMwh,
+      cleanWaterM3: this.cleanWaterStoredM3,
+      rawMaterials: this.rawMaterialsStored,
+      finishedGoods: this.warehouseStoredGoods,
+      municipalCredits: this.municipalCredits,
+    });
+
+    this.lastAccessibility = this.refreshAccessibility();
+    this.happiness = this.#computeInitialHappiness(initialCapacities);
+    this.lastPowerDispatch = dispatchMeritOrderPower({
+      batteryStoredMwh: this.batteryStoredMwh,
+      batteryCapacityMwh: initialCapacities.batteryCapacityMwh,
+      batteryMaxRateMw: initialCapacities.batteryMaxRateMw,
+    });
+    this.lastBudget = computeMunicipalBudgetStep({
+      gridTiles: this.grid.tiles,
+      population: this.population,
+      happiness: this.happiness,
+      employmentRatio:
+        this.population > 0 ? Math.min(1, initialCapacities.jobsCapacity / this.population) : 1,
+      goodsProduced: 0,
+      suppliedRatio: 1,
+      tileAccessibility: this.lastAccessibility.tileScores,
+    });
+
     this.lastSummary = this.evaluateEnvironment(0);
     this.history = [this.snapshotSummary()];
+  }
+
+  #computeInitialHappiness(caps) {
+    const employmentRatio =
+      this.population > 0 ? Math.min(1, caps.jobsCapacity / this.population) : 1;
+    const commuteFactor =
+      this.lastAccessibility.commuteScore > 0
+        ? this.lastAccessibility.commuteScore
+        : this.lastAccessibility.overallScore;
+    const score = 0.7 + 0.15 * commuteFactor + 0.15 * employmentRatio;
+    return Number(Math.max(0, Math.min(1, score)).toFixed(4));
   }
 
   computeCapacities() {
@@ -30,6 +290,8 @@ export class ColonySimulation {
     let goodsCapacity = 0;
     let housingCapacity = 0;
     let jobsCapacity = 0;
+    let hydroLevels = 0;
+    let warehouseLevels = 0;
 
     for (const tile of this.grid.tiles) {
       const def = TILE_DEFS[tile.type];
@@ -39,7 +301,12 @@ export class ColonySimulation {
       goodsCapacity += def.goodsCapacity * scale;
       housingCapacity += def.housing * scale;
       jobsCapacity += def.jobs * scale;
+      if (tile.type === 'hydro') hydroLevels += scale;
+      if (tile.type === 'warehouse') warehouseLevels += scale;
     }
+
+    const cleanWaterCapacityM3 = 200 + hydroLevels * 150 + warehouseLevels * 50;
+    const rawMaterialsCapacity = Math.max(120, goodsCapacity);
 
     return {
       batteryCapacityMwh,
@@ -47,43 +314,70 @@ export class ColonySimulation {
       goodsCapacity,
       housingCapacity,
       jobsCapacity,
+      cleanWaterCapacityM3,
+      rawMaterialsCapacity,
     };
   }
 
   /**
-   * Computes deterministic solar irradiance [0..1] and wind factor [0.3..1.1] for the hour.
+   * Recomputes BFS road connectivity and accessibility scores across the grid.
+   */
+  refreshAccessibility() {
+    this.lastAccessibility = computeRoadAccessibility(this.grid);
+    return this.lastAccessibility;
+  }
+
+  /**
+   * Evaluates current weather factors and baseline telemetry without advancing RNG state.
    */
   evaluateEnvironment(hourOfDay) {
-    const daylightAngle = ((hourOfDay - 6) / 12) * Math.PI;
-    const rawSolar = hourOfDay >= 6 && hourOfDay <= 18 ? Math.sin(daylightAngle) : 0;
-    const cloudJitter = 0.88 + this.rng.next() * 0.12;
-    const solarFactor = Number(Math.max(0, rawSolar * cloudJitter).toFixed(4));
-    const windBase = 0.55 + 0.3 * Math.sin((this.tickCount / 18) * Math.PI);
-    const windJitter = (this.rng.next() - 0.5) * 0.2;
-    const windFactor = Number(Math.max(0.2, Math.min(1.15, windBase + windJitter)).toFixed(4));
-    const hydroFactor = 0.92;
+    const env = this.weather.peek(hourOfDay, this.ticksPerDay);
+    const caps = this.computeCapacities();
+    const employmentRatio =
+      this.population > 0 ? Number(Math.min(1, caps.jobsCapacity / this.population).toFixed(3)) : 1;
 
     return {
-      hourOfDay,
-      solarFactor,
-      windFactor,
-      hydroFactor,
+      ...env,
       generationMw: 0,
       demandMw: 0,
       netPowerBeforeBatteryMw: 0,
       batteryDeltaMwh: 0,
+      batteryLossMwh: 0,
+      batteryRoundtripEfficiency: BATTERY_ROUNDTRIP_EFFICIENCY,
       powerShortfallMw: 0,
       powerCurtailmentMw: 0,
       goodsProduced: 0,
       goodsConsumed: 0,
       goodsNetDelta: 0,
       goodsShortfall: 0,
-      employmentRatio: 1,
+      waterProducedM3: 0,
+      waterConsumedM3: 0,
+      waterShortfallM3: 0,
+      waterAvailability: 1,
+      rawMaterialsProduced: 0,
+      rawMaterialsConsumed: 0,
+      rawMaterialsShortfall: 0,
+      taxRevenue: Number((this.lastBudget?.taxRevenue?.total ?? 0).toFixed(3)),
+      upkeepCost: Number((this.lastBudget?.upkeepCost?.total ?? 0).toFixed(3)),
+      netBudget: Number((this.lastBudget?.netBudget ?? 0).toFixed(3)),
+      budget: this.lastBudget,
+      employmentRatio,
+      happiness: this.happiness,
+      accessibility: {
+        commuteScore: this.lastAccessibility.commuteScore,
+        freightScore: this.lastAccessibility.freightScore,
+        roadConnectivityRatio: this.lastAccessibility.roadConnectivityRatio,
+        overallScore: this.lastAccessibility.overallScore,
+        connectedZoneCount: this.lastAccessibility.connectedZoneCount,
+        totalZoneCount: this.lastAccessibility.totalZoneCount,
+      },
+      powerDispatch: this.lastPowerDispatch,
+      ledgerConservation: this.ledger.verifyConservation(),
     };
   }
 
   /**
-   * Advances simulation by 1 fixed-timestep tick (1 hour).
+   * Advances simulation by 1 or more fixed-timestep ticks (1 hour per tick).
    */
   step(steps = 1) {
     if (!Number.isInteger(steps) || steps < 1) {
@@ -99,70 +393,106 @@ export class ColonySimulation {
     this.tickCount += 1;
     const hourOfDay = this.tickCount % this.ticksPerDay;
     const caps = this.computeCapacities();
-    const env = this.evaluateEnvironment(hourOfDay);
+    const access = this.refreshAccessibility();
+    const env = this.weather.step(this.rng, hourOfDay, this.ticksPerDay);
 
-    let generationMw = 0;
-    let demandMw = 0;
-    let rawGoodsProduced = 0;
-    let rawGoodsConsumed = 0;
+    let hydroAvailableMw = 0;
+    let solarAvailableMw = 0;
+    let windAvailableMw = 0;
+    const demandByTierMw = {
+      essential: 0,
+      residential: 0,
+      commercial: 0,
+      industrial: 0,
+    };
 
     for (const tile of this.grid.tiles) {
       const def = TILE_DEFS[tile.type];
       const scale = tile.level;
-      if (tile.type === 'solar') {
-        generationMw += def.powerMw * scale * env.solarFactor;
+      if (tile.type === 'hydro') {
+        hydroAvailableMw += def.powerMw * scale * env.hydroFactor;
+      } else if (tile.type === 'solar') {
+        solarAvailableMw += def.powerMw * scale * env.solarFactor;
       } else if (tile.type === 'wind') {
-        generationMw += def.powerMw * scale * env.windFactor;
-      } else if (tile.type === 'hydro') {
-        generationMw += def.powerMw * scale * env.hydroFactor;
+        windAvailableMw += def.powerMw * scale * env.windFactor;
       } else if (def.powerMw < 0) {
-        demandMw += Math.abs(def.powerMw) * scale;
-      }
-
-      if (def.goodsDelta > 0) {
-        rawGoodsProduced += def.goodsDelta * scale;
-      } else if (def.goodsDelta < 0) {
-        rawGoodsConsumed += Math.abs(def.goodsDelta) * scale;
+        const tier = classifyTileLoadTier(tile.type) ?? 'essential';
+        demandByTierMw[tier] += Math.abs(def.powerMw) * scale;
       }
     }
 
-    const netBeforeBattery = generationMw - demandMw;
-    let batteryDeltaMwh = 0;
-    let powerShortfallMw = 0;
-    let powerCurtailmentMw = 0;
+    const dispatch = dispatchMeritOrderPower({
+      hydroAvailableMw,
+      solarAvailableMw,
+      windAvailableMw,
+      demandByTierMw,
+      batteryStoredMwh: this.batteryStoredMwh,
+      batteryCapacityMwh: caps.batteryCapacityMwh,
+      batteryMaxRateMw: caps.batteryMaxRateMw,
+    });
+    this.batteryStoredMwh = dispatch.battery.nextStoredMwh;
+    this.lastPowerDispatch = dispatch;
 
-    if (netBeforeBattery >= 0) {
-      const room = Math.max(0, caps.batteryCapacityMwh - this.batteryStoredMwh);
-      const charge = Math.min(netBeforeBattery, caps.batteryMaxRateMw, room);
-      this.batteryStoredMwh = Number((this.batteryStoredMwh + charge).toFixed(4));
-      batteryDeltaMwh = Number(charge.toFixed(4));
-      powerCurtailmentMw = Number((netBeforeBattery - charge).toFixed(4));
-    } else {
-      const deficit = Math.abs(netBeforeBattery);
-      const discharge = Math.min(deficit, caps.batteryMaxRateMw, this.batteryStoredMwh);
-      this.batteryStoredMwh = Number((this.batteryStoredMwh - discharge).toFixed(4));
-      batteryDeltaMwh = Number((-discharge).toFixed(4));
-      powerShortfallMw = Number((deficit - discharge).toFixed(4));
+    const tilePowerRatios = new Float64Array(this.grid.tiles.length);
+    for (let i = 0; i < this.grid.tiles.length; i += 1) {
+      const tile = this.grid.tiles[i];
+      const tier = classifyTileLoadTier(tile.type);
+      const powerRatio = tier ? dispatch.tiers[tier].availabilityRatio : 1;
+      tilePowerRatios[i] = powerRatio;
+      tile.powerRatio = Number(powerRatio.toFixed(4));
+      tile.powered = !tier || powerRatio >= 0.85;
     }
 
-    const powerAvailability = demandMw > 0 ? Math.max(0, Math.min(1, (demandMw - powerShortfallMw) / demandMw)) : 1;
-    const goodsProduced = Number((rawGoodsProduced * powerAvailability).toFixed(4));
-    const totalAvailableGoods = this.warehouseStoredGoods + goodsProduced;
-    const goodsDelivered = Math.min(totalAvailableGoods, rawGoodsConsumed);
-    const goodsShortfall = Number(Math.max(0, rawGoodsConsumed - goodsDelivered).toFixed(4));
-    const nextGoods = Math.min(caps.goodsCapacity, Math.max(0, totalAvailableGoods - goodsDelivered));
-    this.warehouseStoredGoods = Number(nextGoods.toFixed(4));
+    const powerAvailability =
+      dispatch.demandMw > 0 ? Math.max(0, Math.min(1, dispatch.servedMw / dispatch.demandMw)) : 1;
 
-    const suppliedRatio = rawGoodsConsumed > 0 ? goodsDelivered / rawGoodsConsumed : 1;
+    const water = computeWaterStep({
+      gridTiles: this.grid.tiles,
+      population: this.population,
+      cleanWaterStoredM3: this.cleanWaterStoredM3,
+      cleanWaterCapacityM3: caps.cleanWaterCapacityM3,
+      powerAvailability,
+      tilePowerRatios,
+    });
+    this.cleanWaterStoredM3 = water.nextStoredM3;
+
+    const materialsAndGoods = computeMaterialsAndGoodsStep({
+      gridTiles: this.grid.tiles,
+      rawMaterialsStored: this.rawMaterialsStored,
+      rawMaterialsCapacity: caps.rawMaterialsCapacity,
+      warehouseStoredGoods: this.warehouseStoredGoods,
+      goodsCapacity: caps.goodsCapacity,
+      tileAccessibility: access.tileScores,
+      tilePowerRatios,
+    });
+    this.rawMaterialsStored = materialsAndGoods.rawMaterials.nextStored;
+    this.warehouseStoredGoods = materialsAndGoods.finishedGoods.nextStored;
+
+    const suppliedRatio = materialsAndGoods.finishedGoods.suppliedRatio;
+    const supplyOk = suppliedRatio >= 0.85 && water.availabilityRatio >= 0.75;
     for (const tile of this.grid.tiles) {
       const def = TILE_DEFS[tile.type];
-      tile.powered = def.powerMw >= 0 || powerAvailability >= 0.85;
-      tile.supplied = def.goodsDelta >= 0 || suppliedRatio >= 0.85;
+      tile.supplied = def.goodsDelta >= 0 || supplyOk;
     }
 
-    // Gentle deterministic population adjustment toward sustainable housing/supply target
+    const residentialPowerRatio = dispatch.tiers.residential.availabilityRatio;
+    const preEmploymentRatio =
+      this.population > 0 ? Math.min(1, caps.jobsCapacity / this.population) : 1;
+    const commuteFactor =
+      access.commuteScore > 0 || this.grid.tiles.some((t) => t.type === 'commercial')
+        ? access.commuteScore
+        : access.overallScore;
+
+    const rawHappiness =
+      0.3 * residentialPowerRatio +
+      0.2 * water.availabilityRatio +
+      0.2 * suppliedRatio +
+      0.15 * commuteFactor +
+      0.15 * preEmploymentRatio;
+    this.happiness = Number(Math.max(0, Math.min(1, rawHappiness)).toFixed(4));
+
     const targetPop = Math.round(
-      caps.housingCapacity * (0.55 + 0.25 * powerAvailability + 0.2 * suppliedRatio)
+      caps.housingCapacity * (0.45 + 0.35 * this.happiness + 0.2 * powerAvailability)
     );
     if (this.population < targetPop) {
       this.population += Math.min(2, targetPop - this.population);
@@ -173,19 +503,93 @@ export class ColonySimulation {
     const employmentRatio =
       this.population > 0 ? Number(Math.min(1, caps.jobsCapacity / this.population).toFixed(3)) : 1;
 
+    const budget = computeMunicipalBudgetStep({
+      gridTiles: this.grid.tiles,
+      population: this.population,
+      happiness: this.happiness,
+      employmentRatio,
+      goodsProduced: materialsAndGoods.finishedGoods.produced,
+      suppliedRatio,
+      tileAccessibility: access.tileScores,
+      tilePowerRatios,
+    });
+    this.municipalCredits += budget.netBudget;
+    this.lastBudget = budget;
+
+    this.ledger.recordTick('powerMwh', {
+      produced: dispatch.generationBySourceMw.total,
+      consumed: dispatch.servedMw,
+      losses: dispatch.battery.lossMwh + dispatch.curtailedMw,
+      expectedClosing: this.batteryStoredMwh,
+    });
+    this.ledger.recordTick('cleanWaterM3', {
+      produced: water.producedM3,
+      consumed: water.consumedM3,
+      losses: water.lossesM3,
+      expectedClosing: this.cleanWaterStoredM3,
+    });
+    this.ledger.recordTick('rawMaterials', {
+      produced: materialsAndGoods.rawMaterials.produced,
+      consumed: materialsAndGoods.rawMaterials.consumed,
+      losses: materialsAndGoods.rawMaterials.losses,
+      expectedClosing: this.rawMaterialsStored,
+    });
+    this.ledger.recordTick('finishedGoods', {
+      produced: materialsAndGoods.finishedGoods.produced,
+      consumed: materialsAndGoods.finishedGoods.consumed,
+      losses: materialsAndGoods.finishedGoods.losses,
+      expectedClosing: this.warehouseStoredGoods,
+    });
+    this.ledger.recordTick('municipalCredits', {
+      produced: budget.taxRevenue.total,
+      consumed: budget.upkeepCost.total,
+      losses: 0,
+      expectedClosing: this.municipalCredits,
+    });
+
+    const conservation = this.ledger.verifyConservation();
+
     this.lastSummary = {
       ...env,
-      generationMw: Number(generationMw.toFixed(3)),
-      demandMw: Number(demandMw.toFixed(3)),
-      netPowerBeforeBatteryMw: Number(netBeforeBattery.toFixed(3)),
-      batteryDeltaMwh,
-      powerShortfallMw,
-      powerCurtailmentMw,
-      goodsProduced,
-      goodsConsumed: Number(rawGoodsConsumed.toFixed(3)),
-      goodsNetDelta: Number((goodsProduced - goodsDelivered).toFixed(3)),
-      goodsShortfall,
+      generationMw: Number(dispatch.generationBySourceMw.total.toFixed(3)),
+      demandMw: Number(dispatch.demandMw.toFixed(3)),
+      netPowerBeforeBatteryMw: Number(dispatch.netBeforeBatteryMw.toFixed(3)),
+      batteryDeltaMwh: Number(dispatch.battery.deltaStoredMwh.toFixed(4)),
+      batteryLossMwh: Number(dispatch.battery.lossMwh.toFixed(4)),
+      batteryRoundtripEfficiency: BATTERY_ROUNDTRIP_EFFICIENCY,
+      powerShortfallMw: Number(dispatch.shortfallMw.toFixed(4)),
+      powerCurtailmentMw: Number(dispatch.curtailedMw.toFixed(4)),
+      goodsProduced: Number(materialsAndGoods.finishedGoods.produced.toFixed(4)),
+      goodsConsumed: Number(materialsAndGoods.finishedGoods.demand.toFixed(3)),
+      goodsNetDelta: Number(
+        (
+          materialsAndGoods.finishedGoods.produced - materialsAndGoods.finishedGoods.consumed
+        ).toFixed(3)
+      ),
+      goodsShortfall: Number(materialsAndGoods.finishedGoods.shortfall.toFixed(4)),
+      waterProducedM3: Number(water.producedM3.toFixed(3)),
+      waterConsumedM3: Number(water.consumedM3.toFixed(3)),
+      waterShortfallM3: Number(water.shortfallM3.toFixed(4)),
+      waterAvailability: Number(water.availabilityRatio.toFixed(4)),
+      rawMaterialsProduced: Number(materialsAndGoods.rawMaterials.produced.toFixed(3)),
+      rawMaterialsConsumed: Number(materialsAndGoods.rawMaterials.consumed.toFixed(3)),
+      rawMaterialsShortfall: Number(materialsAndGoods.rawMaterials.shortfall.toFixed(4)),
+      taxRevenue: Number(budget.taxRevenue.total.toFixed(3)),
+      upkeepCost: Number(budget.upkeepCost.total.toFixed(3)),
+      netBudget: Number(budget.netBudget.toFixed(3)),
+      budget,
       employmentRatio,
+      happiness: this.happiness,
+      accessibility: {
+        commuteScore: access.commuteScore,
+        freightScore: access.freightScore,
+        roadConnectivityRatio: access.roadConnectivityRatio,
+        overallScore: access.overallScore,
+        connectedZoneCount: access.connectedZoneCount,
+        totalZoneCount: access.totalZoneCount,
+      },
+      powerDispatch: dispatch,
+      ledgerConservation: conservation,
     };
 
     this.history.push(this.snapshotSummary());
@@ -201,12 +605,18 @@ export class ColonySimulation {
       day: Math.floor(this.tickCount / this.ticksPerDay) + 1,
       hour: this.tickCount % this.ticksPerDay,
       population: this.population,
+      happiness: this.happiness,
       housingCapacity: caps.housingCapacity,
       jobsCapacity: caps.jobsCapacity,
       batteryStoredMwh: Number(this.batteryStoredMwh.toFixed(3)),
       batteryCapacityMwh: caps.batteryCapacityMwh,
       warehouseStoredGoods: Number(this.warehouseStoredGoods.toFixed(3)),
       goodsCapacity: caps.goodsCapacity,
+      cleanWaterStoredM3: Number(this.cleanWaterStoredM3.toFixed(3)),
+      cleanWaterCapacityM3: caps.cleanWaterCapacityM3,
+      rawMaterialsStored: Number(this.rawMaterialsStored.toFixed(3)),
+      rawMaterialsCapacity: caps.rawMaterialsCapacity,
+      municipalCredits: Number(this.municipalCredits.toFixed(3)),
       rngState: this.rng.getState(),
       metrics: { ...this.lastSummary },
       tileCounts: this.grid.countByType(),
@@ -221,7 +631,27 @@ export class ColonySimulation {
       rngState: this.rng.getState(),
       batteryStoredMwh: this.batteryStoredMwh,
       warehouseStoredGoods: this.warehouseStoredGoods,
+      cleanWaterStoredM3: this.cleanWaterStoredM3,
+      rawMaterialsStored: this.rawMaterialsStored,
+      municipalCredits: this.municipalCredits,
       population: this.population,
+      happiness: this.happiness,
+      weather: this.weather.getState(),
+      power: this.lastPowerDispatch,
+      economy: {
+        balances: this.ledger.getBalances(),
+        budget: this.lastBudget,
+        ledger: this.ledger.exportState(),
+        conservation: this.ledger.verifyConservation(),
+      },
+      accessibility: {
+        commuteScore: this.lastAccessibility.commuteScore,
+        freightScore: this.lastAccessibility.freightScore,
+        roadConnectivityRatio: this.lastAccessibility.roadConnectivityRatio,
+        overallScore: this.lastAccessibility.overallScore,
+        connectedZoneCount: this.lastAccessibility.connectedZoneCount,
+        totalZoneCount: this.lastAccessibility.totalZoneCount,
+      },
       grid: this.grid.toJSON(),
       summary: this.snapshotSummary(),
       history: this.history,

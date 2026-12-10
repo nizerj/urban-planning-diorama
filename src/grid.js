@@ -150,7 +150,17 @@ export class CityGrid {
     this.tiles = Array.from({ length: width * height }, (_, idx) => {
       const x = idx % width;
       const y = Math.floor(idx / width);
-      return { x, y, type: 'empty', level: 1, powered: true, supplied: true };
+      return {
+        x,
+        y,
+        type: 'empty',
+        level: 1,
+        powered: true,
+        supplied: true,
+        roadConnected: false,
+        accessibility: 0,
+        powerRatio: 1,
+      };
     });
 
     if (tiles) {

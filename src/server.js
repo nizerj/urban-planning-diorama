@@ -83,6 +83,7 @@ export function createAppServer() {
       try {
         const body = await readBody(req);
         const tile = sim.grid.setTile(Number(body.x), Number(body.y), body.type, body.level ?? 1);
+        sim.refreshAccessibility();
         return sendJson(res, 200, {
           tile,
           ...sim.exportState(),
