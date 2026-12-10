@@ -2,7 +2,7 @@ import math
 from ps1_core import ObjMesh, add_lot_pad, add_person, add_wheel, export_batch
 
 
-def build_batch_6():
+def build_batch_6(write_files=True):
     models = []
 
     # 126. Casual Pedestrian A
@@ -167,10 +167,10 @@ def build_batch_6():
         m.add_box(ox - 0.13, 1.40, oz - 0.13, ox + 0.13, 1.68, oz + 0.13, "skin_tan")
     models.append(m)
 
-    export_batch("batch_06_people", models)
+    return export_batch("batch_06_people", models, write_files=write_files)
 
 
-def build_batch_7():
+def build_batch_7(write_files=True):
     models = []
 
     # 151. Single Streetlamp
@@ -371,10 +371,10 @@ def build_batch_7():
     m.add_box(0.9, 0.2, -0.3, 1.45, 0.75, 0.3, "curb_gray")
     models.append(m)
 
-    export_batch("batch_07_street_furniture", models)
+    return export_batch("batch_07_street_furniture", models, write_files=write_files)
 
 
-def build_batch_8():
+def build_batch_8(write_files=True):
     models = []
 
     # 176. Oak Tree A
@@ -596,7 +596,7 @@ def build_batch_8():
     m.add_gable_roof(-1.55, -1.05, 1.55, 1.05, 2.3, 2.95, "fire_red", "x")
     models.append(m)
 
-    export_batch("batch_08_nature_rooftops", models)
+    return export_batch("batch_08_nature_rooftops", models, write_files=write_files)
 
 
 if __name__ == "__main__":

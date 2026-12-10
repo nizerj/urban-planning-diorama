@@ -1,15 +1,21 @@
 {
-  "name": "civic-grid-colony",
+  "name": "urban-planning-diorama",
   "version": "0.1.0",
   "description": "Deterministic city and colony logistics, clean-grid power dispatch, and zoning simulation engine.",
   "type": "module",
-  "main": "src/simulation.js",
+  "main": "dist/simulation.js",
   "scripts": {
-    "start": "node src/server.js",
-    "test": "node --test test/*.test.js"
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "npm run build && node dist/server.js",
+    "test": "npm run build && node --test test/*.test.js"
   },
   "engines": {
     "node": ">=22.0.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
 }

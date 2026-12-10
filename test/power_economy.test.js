@@ -1,16 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CityGrid } from '../src/grid.js';
-import { DeterministicRng } from '../src/prng.js';
+import { CityGrid } from '../dist/grid.js';
+import { DeterministicRng } from '../dist/prng.js';
 import {
   BATTERY_ROUNDTRIP_EFFICIENCY,
   WeatherVariabilityModel,
   computeDiurnalSolarIrradiance,
   dispatchMeritOrderPower,
-} from '../src/power.js';
-import { COMMODITIES, CommodityLedger } from '../src/economy.js';
-import { ColonySimulation, computeRoadAccessibility } from '../src/simulation.js';
-import { createAppServer, loadStarterSimulation } from '../src/server.js';
+} from '../dist/power.js';
+import { COMMODITIES, CommodityLedger } from '../dist/economy.js';
+import { ColonySimulation, computeRoadAccessibility } from '../dist/simulation.js';
+import { createAppServer, loadStarterSimulation } from '../dist/server.js';
 
 test('Diurnal solar irradiance and AR(1) weather variability are deterministic', () => {
   assert.equal(computeDiurnalSolarIrradiance(0, 24), 0);

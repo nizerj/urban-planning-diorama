@@ -1,152 +1,5 @@
-import os
 import math
-
-OUT_DIR = os.path.join("ps1_city_assets", "batch_01_roads_ground")
-
-PALETTE = {
-    "asphalt_dark":      (0.18, 0.19, 0.21),
-    "asphalt_light":     (0.26, 0.27, 0.30),
-    "concrete_sidewalk": (0.62, 0.62, 0.60),
-    "curb_gray":         (0.48, 0.49, 0.48),
-    "concrete_dark":     (0.36, 0.37, 0.38),
-    "paint_white":       (0.90, 0.90, 0.88),
-    "paint_yellow":      (0.92, 0.72, 0.14),
-    "grass_green":       (0.24, 0.48, 0.20),
-    "dirt_brown":        (0.42, 0.31, 0.20),
-    "water_blue":        (0.14, 0.38, 0.56),
-    "steel_gray":        (0.42, 0.45, 0.48),
-    "wood_brown":        (0.48, 0.33, 0.19),
-    "brick_red":         (0.56, 0.24, 0.20),
-    "hazard_orange":     (0.88, 0.40, 0.12),
-    "drain_dark":        (0.10, 0.11, 0.12),
-}
-
-
-def write_mtl(path):
-    with open(path, "w", encoding="utf-8") as f:
-        f.write("# PS1 City Planner Shared Palette\n")
-        for name, (r, g, b) in PALETTE.items():
-            f.write(f"newmtl {name}\n")
-            f.write(f"Ka {r*0.4:.4f} {g*0.4:.4f} {b*0.4:.4f}\n")
-            f.write(f"Kd {r:.4f} {g:.4f} {b:.4f}\n")
-            f.write("Ks 0.0500 0.0500 0.0500\nNs 8.0\nd 1.0\nillum 2\n\n")
-
-
-class ObjMesh:
-    def __init__(self, name):
-        self.name = name
-        self.verts = []
-        self.uvs = []
-        self.norms = []
-        self.faces_by_mat = {}
-
-    def _add_v(self, x, y, z):
-        self.verts.append((x, y, z))
-        return len(self.verts)
-
-    def _add_vt(self, u, v):
-        self.uvs.append((u, v))
-        return len(self.uvs)
-
-    def _add_vn(self, nx, ny, nz):
-        self.norms.append((nx, ny, nz))
-        return len(self.norms)
-
-    @staticmethod
-    def _norm(p0, p1, p2):
-        ax, ay, az = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
-        bx, by, bz = p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]
-        nx = ay * bz - az * by
-        ny = az * bx - ax * bz
-        nz = ax * by - ay * bx
-        l = math.sqrt(nx * nx + ny * ny + nz * nz)
-        return (nx / l, ny / l, nz / l) if l > 1e-8 else (0.0, 1.0, 0.0)
-
-    @staticmethod
-    def _triplanar_uv(p, n):
-        ax, ay, az = abs(n[0]), abs(n[1]), abs(n[2])
-        s = 0.25  # 4m = 1 UV repeat
-        if ay >= ax and ay >= az:
-            return (p[0] * s, p[2] * s)
-        elif ax >= ay and ax >= az:
-            return (p[2] * s, p[1] * s)
-        return (p[0] * s, p[1] * s)
-
-    def add_poly(self, pts, mat):
-        if len(pts) < 3:
-            return
-        n = self._norm(pts[0], pts[1], pts[2])
-        ni = self._add_vn(*n)
-        idx_list = []
-        for p in pts:
-            vi = self._add_v(*p)
-            ti = self._add_vt(*self._triplanar_uv(p, n))
-            idx_list.append((vi, ti, ni))
-        self.faces_by_mat.setdefault(mat, []).append(idx_list)
-
-    def add_box(self, x0, y0, z0, x1, y1, z1, mat):
-        x0, x1 = min(x0, x1), max(x0, x1)
-        y0, y1 = min(y0, y1), max(y0, y1)
-        z0, z1 = min(z0, z1), max(z0, z1)
-        # 6 outward-facing CCW quads
-        self.add_poly([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], mat)  # +Z
-        self.add_poly([(x1, y0, z0), (x0, y0, z0), (x0, y1, z0), (x1, y1, z0)], mat)  # -Z
-        self.add_poly([(x0, y1, z1), (x1, y1, z1), (x1, y1, z0), (x0, y1, z0)], mat)  # +Y
-        self.add_poly([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], mat)  # -Y
-        self.add_poly([(x1, y0, z1), (x1, y0, z0), (x1, y1, z0), (x1, y1, z1)], mat)  # +X
-        self.add_poly([(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)], mat)  # -X
-
-    def add_prism(self, pts_xz, y0, y1, mat):
-        """Extrude a convex 2D polygon in XZ from y0 to y1."""
-        y0, y1 = min(y0, y1), max(y0, y1)
-        # Ensure CCW from +Y (positive area in (x, -z))
-        area = 0.0
-        n = len(pts_xz)
-        for i in range(n):
-            x1, z1 = pts_xz[i]
-            x2, z2 = pts_xz[(i + 1) % n]
-            area += x1 * (-z2) - x2 * (-z1)
-        if area < 0:
-            pts_xz = list(reversed(pts_xz))
-        self.add_poly([(x, y1, z) for x, z in pts_xz], mat)
-        self.add_poly([(x, y0, z) for x, z in reversed(pts_xz)], mat)
-        for i in range(n):
-            x_a, z_a = pts_xz[i]
-            x_b, z_b = pts_xz[(i + 1) % n]
-            self.add_poly([(x_a, y0, z_a), (x_b, y0, z_b), (x_b, y1, z_b), (x_a, y1, z_a)], mat)
-
-    def add_angled_strip(self, p0, p1, width, y0, y1, mat):
-        """Boxy strip between 2D XZ points p0 and p1."""
-        dx, dz = p1[0] - p0[0], p1[1] - p0[1]
-        l = math.hypot(dx, dz)
-        if l < 1e-6:
-            return
-        nx, nz = (-dz / l) * (width * 0.5), (dx / l) * (width * 0.5)
-        poly = [
-            (p0[0] + nx, p0[1] + nz),
-            (p1[0] + nx, p1[1] + nz),
-            (p1[0] - nx, p1[1] - nz),
-            (p0[0] - nx, p0[1] - nz),
-        ]
-        self.add_prism(poly, y0, y1, mat)
-
-    def save(self, out_dir):
-        path = os.path.join(out_dir, f"{self.name}.obj")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(f"# PS1 City Asset: {self.name}\n")
-            f.write("mtllib ps1_city_palette.mtl\n")
-            f.write(f"o {self.name}\n")
-            for x, y, z in self.verts:
-                f.write(f"v {x:.4f} {y:.4f} {z:.4f}\n")
-            for u, v in self.uvs:
-                f.write(f"vt {u:.4f} {v:.4f}\n")
-            for nx, ny, nz in self.norms:
-                f.write(f"vn {nx:.4f} {ny:.4f} {nz:.4f}\n")
-            for mat, faces in self.faces_by_mat.items():
-                f.write(f"usemtl {mat}\n")
-                for face in faces:
-                    toks = " ".join(f"{v}/{t}/{n}" for v, t, n in face)
-                    f.write(f"f {toks}\n")
+from ps1_core import ObjMesh, PALETTE, export_batch
 
 
 # --- Shared helpers ---
@@ -190,7 +43,7 @@ def add_manhole(m, cx, cz):
     m.add_prism([(cx - 0.26, cz - 0.26), (cx + 0.26, cz - 0.26), (cx + 0.26, cz + 0.26), (cx - 0.26, cz + 0.26)], 0.02, 0.03, "steel_gray")
 
 
-def build_all():
+def build_all(write_files=True):
     models = []
 
     # 01. Straight 2-lane road
@@ -541,11 +394,7 @@ def build_all():
             m.add_box(cx - 0.15, 0.20, cz - 0.15, cx + 0.15, 0.36, cz + 0.15, "hazard_orange")
     models.append(m)
 
-    os.makedirs(OUT_DIR, exist_ok=True)
-    write_mtl(os.path.join(OUT_DIR, "ps1_city_palette.mtl"))
-    for mdl in models:
-        mdl.save(OUT_DIR)
-    print(f"Generated {len(models)} models in '{OUT_DIR}'.")
+    return export_batch("batch_01_roads_ground", models, write_files=write_files)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,5453 @@
+{
+  "version": 1,
+  "tileSizeMeters": 8.0,
+  "modelCount": 205,
+  "tileDefMappings": {
+    "road": [
+      "assets/glb/01_road_straight_2lane.glb",
+      "assets/glb/02_road_corner_90.glb",
+      "assets/glb/03_road_t_junction.glb",
+      "assets/glb/04_road_4way_intersection.glb",
+      "assets/glb/05_road_dead_end.glb",
+      "assets/glb/06_road_4lane_avenue.glb",
+      "assets/glb/07_road_4lane_crosswalk.glb",
+      "assets/glb/08_road_highway_straight.glb",
+      "assets/glb/203_tram_stop_island.glb"
+    ],
+    "empty": [
+      "assets/glb/17_sidewalk_plaza_fountain_base.glb"
+    ],
+    "rail": [
+      "assets/glb/20_rail_track_straight.glb",
+      "assets/glb/204_rail_junction_4way.glb",
+      "assets/glb/205_rail_station_freight_depot.glb"
+    ],
+    "residential": [
+      "assets/glb/26_house_suburban_gable.glb",
+      "assets/glb/27_house_suburban_hip.glb",
+      "assets/glb/28_house_two_story_colonial.glb",
+      "assets/glb/29_house_modern_flat.glb",
+      "assets/glb/30_house_victorian_turret.glb",
+      "assets/glb/31_house_cottage_stone.glb",
+      "assets/glb/32_house_tropical_stilt.glb",
+      "assets/glb/33_mobile_home_trailer.glb",
+      "assets/glb/34_duplex_twin.glb",
+      "assets/glb/35_rowhouse_brick_narrow.glb",
+      "assets/glb/36_rowhouse_brownstone.glb",
+      "assets/glb/37_rowhouse_pastel_terrace.glb",
+      "assets/glb/38_apt_walkup_3story.glb",
+      "assets/glb/39_apt_walkup_5story.glb",
+      "assets/glb/40_apt_corner_mixed_use.glb",
+      "assets/glb/41_apt_brutalist_slab.glb",
+      "assets/glb/42_apt_commie_panelblock.glb",
+      "assets/glb/43_apt_modern_condo.glb",
+      "assets/glb/44_apt_courtyard_quad.glb",
+      "assets/glb/45_dormitory_hall.glb",
+      "assets/glb/46_garage_two_car.glb",
+      "assets/glb/47_backyard_shed_deck.glb",
+      "assets/glb/48_greenhouse_residential.glb",
+      "assets/glb/49_mansion_estate.glb",
+      "assets/glb/50_penthouse_loft.glb"
+    ],
+    "commercial": [
+      "assets/glb/51_shop_corner_bodega.glb",
+      "assets/glb/52_diner_retro.glb",
+      "assets/glb/53_strip_mall_unit.glb",
+      "assets/glb/54_gas_station.glb",
+      "assets/glb/55_bank_classical.glb",
+      "assets/glb/56_cinema_marquee.glb",
+      "assets/glb/57_shopping_mall_block.glb",
+      "assets/glb/58_office_midrise_glass.glb",
+      "assets/glb/59_office_brick_historic.glb",
+      "assets/glb/60_skyscraper_art_deco.glb",
+      "assets/glb/61_skyscraper_modern_glass.glb",
+      "assets/glb/62_skyscraper_twin_towers.glb",
+      "assets/glb/63_hotel_porte_cochere.glb",
+      "assets/glb/64_city_hall_dome.glb",
+      "assets/glb/65_police_station.glb",
+      "assets/glb/66_fire_station.glb",
+      "assets/glb/67_hospital_helipad.glb",
+      "assets/glb/68_school_elementary.glb",
+      "assets/glb/69_library_civic.glb",
+      "assets/glb/70_post_office.glb",
+      "assets/glb/71_church_steeple.glb",
+      "assets/glb/72_museum_rotunda.glb",
+      "assets/glb/73_parking_garage_multistory.glb",
+      "assets/glb/74_stadium_quadrant.glb",
+      "assets/glb/75_train_station_hall.glb"
+    ],
+    "warehouse": [
+      "assets/glb/76_warehouse_sawtooth.glb",
+      "assets/glb/77_logistics_loading_dock.glb",
+      "assets/glb/95_shipping_container_stack.glb"
+    ],
+    "industrial": [
+      "assets/glb/78_factory_smokestacks.glb",
+      "assets/glb/79_oil_storage_tank.glb",
+      "assets/glb/80_spherical_gas_tank.glb",
+      "assets/glb/81_refinery_pipe_rack.glb",
+      "assets/glb/82_power_substation.glb",
+      "assets/glb/83_power_plant_cooling.glb",
+      "assets/glb/89_landfill_waste_mound.glb",
+      "assets/glb/90_recycling_center.glb",
+      "assets/glb/91_grain_silo_cluster.glb",
+      "assets/glb/92_construction_crane.glb",
+      "assets/glb/93_building_under_construction.glb",
+      "assets/glb/94_shipping_container_single.glb",
+      "assets/glb/96_lumber_yard_stack.glb",
+      "assets/glb/97_radio_broadcast_tower.glb",
+      "assets/glb/98_canal_dam_sluice.glb",
+      "assets/glb/99_highway_gantry_sign.glb",
+      "assets/glb/100_subway_entrance_kiosk.glb"
+    ],
+    "wind": [
+      "assets/glb/84_wind_turbine.glb"
+    ],
+    "solar": [
+      "assets/glb/85_solar_array_tile.glb"
+    ],
+    "water_pump": [
+      "assets/glb/86_water_tower_stilt.glb",
+      "assets/glb/87_water_clarifier_basin.glb",
+      "assets/glb/88_sewage_pump_station.glb"
+    ],
+    "battery": [
+      "assets/glb/201_grid_battery_bank.glb"
+    ],
+    "hydro": [
+      "assets/glb/202_hydro_micro_turbine.glb"
+    ]
+  },
+  "models": [
+    {
+      "id": 1,
+      "name": "01_road_straight_2lane",
+      "category": "batch_01_roads_ground",
+      "tileType": "road",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": 5,
+      "vertexCount": 432,
+      "triangleCount": 144,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.2,
+          4.0
+        ]
+      },
+      "heightM": 0.6,
+      "byteLength": 19284,
+      "glbPath": "assets/glb/01_road_straight_2lane.glb"
+    },
+    {
+      "id": 2,
+      "name": "02_road_corner_90",
+      "category": "batch_01_roads_ground",
+      "tileType": "road",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": 3,
+      "vertexCount": 384,
+      "triangleCount": 128,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.2,
+          4.0
+        ]
+      },
+      "heightM": 0.6,
+      "byteLength": 17260,
+      "glbPath": "assets/glb/02_road_corner_90.glb"
+    },
+    {
+      "id": 3,
+      "name": "03_road_t_junction",
+      "category": "batch_01_roads_ground",
+      "tileType": "road",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": 7,
+      "vertexCount": 948,
+      "triangleCount": 316,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.2,
+          4.0
+        ]
+      },
+      "heightM": 0.6,
+      "byteLength": 40956,
+      "glbPath": "assets/glb/03_road_t_junction.glb"
+    },
+    {
+      "id": 4,
+      "name": "04_road_4way_intersection",
+      "category": "batch_01_roads_ground",
+      "tileType": "road",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": 15,
+      "vertexCount": 1356,
+      "triangleCount": 452,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.2,
+          4.0
+        ]
+      },
+      "heightM": 0.6,
+      "byteLength": 58108,
+      "glbPath": "assets/glb/04_road_4way_intersection.glb"
+    },
+    {
+      "id": 5,
+      "name": "05_road_dead_end",
+      "category": "batch_01_roads_ground",
+      "tileType": "road",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": 1,
+      "vertexCount": 372,
+      "triangleCount": 124,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.2,
+          4.0
+        ]
+      },
+      "heightM": 0.6,
+      "byteLength": 16752,
+      "glbPath": "assets/glb/05_road_dead_end.glb"
+    },
+    {
+      "id": 6,
+      "name": "06_road_4lane_avenue",
+      "category": "batch_01_roads_ground",
+      "tileType": "road",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": 5,
+      "vertexCount": 468,
+      "triangleCount": 156,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.2,
+          4.0
+        ]
+      },
+      "heightM": 0.6,
+      "byteLength": 20792,
+      "glbPath": "assets/glb/06_road_4lane_avenue.glb"
+    },
+    {
+      "id": 7,
+      "name": "07_road_4lane_crosswalk",
+      "category": "batch_01_roads_ground",
+      "tileType": "road",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 540,
+      "triangleCount": 180,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.95,
+          4.0
+        ]
+      },
+      "heightM": 1.35,
+      "byteLength": 23828,
+      "glbPath": "assets/glb/07_road_4lane_crosswalk.glb"
+    },
+    {
+      "id": 8,
+      "name": "08_road_highway_straight",
+      "category": "batch_01_roads_ground",
+      "tileType": "road",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": 5,
+      "vertexCount": 504,
+      "triangleCount": 168,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.5,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.85,
+          4.0
+        ]
+      },
+      "heightM": 1.35,
+      "byteLength": 22316,
+      "glbPath": "assets/glb/08_road_highway_straight.glb"
+    },
+    {
+      "id": 9,
+      "name": "09_road_highway_ramp",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 96,
+      "triangleCount": 32,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          2.75,
+          4.0
+        ]
+      },
+      "heightM": 3.15,
+      "byteLength": 5164,
+      "glbPath": "assets/glb/09_road_highway_ramp.glb"
+    },
+    {
+      "id": 10,
+      "name": "10_road_roundabout_quad",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 180,
+      "triangleCount": 60,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.34,
+          4.0
+        ]
+      },
+      "heightM": 0.74,
+      "byteLength": 8704,
+      "glbPath": "assets/glb/10_road_roundabout_quad.glb"
+    },
+    {
+      "id": 11,
+      "name": "11_road_bridge_straight",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 720,
+      "triangleCount": 240,
+      "bounds": {
+        "min": [
+          -4.0,
+          -4.0,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          1.15,
+          4.0
+        ]
+      },
+      "heightM": 5.15,
+      "byteLength": 31388,
+      "glbPath": "assets/glb/11_road_bridge_straight.glb"
+    },
+    {
+      "id": 12,
+      "name": "12_road_tunnel_portal",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 396,
+      "triangleCount": 132,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          4.35,
+          4.0
+        ]
+      },
+      "heightM": 4.75,
+      "byteLength": 17772,
+      "glbPath": "assets/glb/12_road_tunnel_portal.glb"
+    },
+    {
+      "id": 13,
+      "name": "13_alley_narrow",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 360,
+      "triangleCount": 120,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.2,
+          4.0
+        ]
+      },
+      "heightM": 0.6,
+      "byteLength": 16248,
+      "glbPath": "assets/glb/13_alley_narrow.glb"
+    },
+    {
+      "id": 14,
+      "name": "14_sidewalk_plain",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 612,
+      "triangleCount": 204,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.2,
+          4.0
+        ]
+      },
+      "heightM": 0.6,
+      "byteLength": 26836,
+      "glbPath": "assets/glb/14_sidewalk_plain.glb"
+    },
+    {
+      "id": 15,
+      "name": "15_sidewalk_corner_planter",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 216,
+      "triangleCount": 72,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.38,
+          4.0
+        ]
+      },
+      "heightM": 0.78,
+      "byteLength": 10220,
+      "glbPath": "assets/glb/15_sidewalk_corner_planter.glb"
+    },
+    {
+      "id": 16,
+      "name": "16_sidewalk_park_grass",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 216,
+      "triangleCount": 72,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.26,
+          4.0
+        ]
+      },
+      "heightM": 0.66,
+      "byteLength": 10212,
+      "glbPath": "assets/glb/16_sidewalk_park_grass.glb"
+    },
+    {
+      "id": 17,
+      "name": "17_sidewalk_plaza_fountain_base",
+      "category": "batch_01_roads_ground",
+      "tileType": "empty",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 240,
+      "triangleCount": 80,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          1.15,
+          4.0
+        ]
+      },
+      "heightM": 1.55,
+      "byteLength": 11240,
+      "glbPath": "assets/glb/17_sidewalk_plaza_fountain_base.glb"
+    },
+    {
+      "id": 18,
+      "name": "18_parking_lot_single",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 684,
+      "triangleCount": 228,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.12,
+          4.0
+        ]
+      },
+      "heightM": 0.52,
+      "byteLength": 29872,
+      "glbPath": "assets/glb/18_parking_lot_single.glb"
+    },
+    {
+      "id": 19,
+      "name": "19_parking_lot_entrance",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 258,
+      "triangleCount": 86,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          1.8,
+          4.0
+        ]
+      },
+      "heightM": 2.2,
+      "byteLength": 11980,
+      "glbPath": "assets/glb/19_parking_lot_entrance.glb"
+    },
+    {
+      "id": 20,
+      "name": "20_rail_track_straight",
+      "category": "batch_01_roads_ground",
+      "tileType": "rail",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": 5,
+      "vertexCount": 504,
+      "triangleCount": 168,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.2,
+          4.0
+        ]
+      },
+      "heightM": 0.6,
+      "byteLength": 22312,
+      "glbPath": "assets/glb/20_rail_track_straight.glb"
+    },
+    {
+      "id": 21,
+      "name": "21_rail_track_corner",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 744,
+      "triangleCount": 248,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0078
+        ],
+        "max": [
+          4.0078,
+          0.2,
+          4.0
+        ]
+      },
+      "heightM": 0.6,
+      "byteLength": 32396,
+      "glbPath": "assets/glb/21_rail_track_corner.glb"
+    },
+    {
+      "id": 22,
+      "name": "22_canal_water_straight",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 216,
+      "triangleCount": 72,
+      "bounds": {
+        "min": [
+          -4.0,
+          -1.8,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.45,
+          4.0
+        ]
+      },
+      "heightM": 2.25,
+      "byteLength": 10216,
+      "glbPath": "assets/glb/22_canal_water_straight.glb"
+    },
+    {
+      "id": 23,
+      "name": "23_canal_bridge_pedestrian",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 684,
+      "triangleCount": 228,
+      "bounds": {
+        "min": [
+          -4.0,
+          -1.8,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          1.85,
+          4.0
+        ]
+      },
+      "heightM": 3.65,
+      "byteLength": 29880,
+      "glbPath": "assets/glb/23_canal_bridge_pedestrian.glb"
+    },
+    {
+      "id": 24,
+      "name": "24_construction_dirt_lot",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 540,
+      "triangleCount": 180,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.85,
+          4.0
+        ]
+      },
+      "heightM": 1.25,
+      "byteLength": 23828,
+      "glbPath": "assets/glb/24_construction_dirt_lot.glb"
+    },
+    {
+      "id": 25,
+      "name": "25_helipad_tile",
+      "category": "batch_01_roads_ground",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 612,
+      "triangleCount": 204,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.36,
+          4.0
+        ]
+      },
+      "heightM": 0.76,
+      "byteLength": 26836,
+      "glbPath": "assets/glb/25_helipad_tile.glb"
+    },
+    {
+      "id": 26,
+      "name": "26_house_suburban_gable",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 1,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 600,
+      "triangleCount": 200,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          5.1,
+          4.0
+        ]
+      },
+      "heightM": 5.5,
+      "byteLength": 26344,
+      "glbPath": "assets/glb/26_house_suburban_gable.glb"
+    },
+    {
+      "id": 27,
+      "name": "27_house_suburban_hip",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 1,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 576,
+      "triangleCount": 192,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          4.2,
+          4.0
+        ]
+      },
+      "heightM": 4.6,
+      "byteLength": 25332,
+      "glbPath": "assets/glb/27_house_suburban_hip.glb"
+    },
+    {
+      "id": 28,
+      "name": "28_house_two_story_colonial",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 960,
+      "triangleCount": 320,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          8.1,
+          4.0
+        ]
+      },
+      "heightM": 8.5,
+      "byteLength": 41476,
+      "glbPath": "assets/glb/28_house_two_story_colonial.glb"
+    },
+    {
+      "id": 29,
+      "name": "29_house_modern_flat",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 1,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 252,
+      "triangleCount": 84,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          6.2,
+          4.0
+        ]
+      },
+      "heightM": 6.6,
+      "byteLength": 11720,
+      "glbPath": "assets/glb/29_house_modern_flat.glb"
+    },
+    {
+      "id": 30,
+      "name": "30_house_victorian_turret",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 1,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 978,
+      "triangleCount": 326,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          9.2,
+          4.0
+        ]
+      },
+      "heightM": 9.6,
+      "byteLength": 42228,
+      "glbPath": "assets/glb/30_house_victorian_turret.glb"
+    },
+    {
+      "id": 31,
+      "name": "31_house_cottage_stone",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 1,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 492,
+      "triangleCount": 164,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          4.9,
+          4.0
+        ]
+      },
+      "heightM": 5.3,
+      "byteLength": 21804,
+      "glbPath": "assets/glb/31_house_cottage_stone.glb"
+    },
+    {
+      "id": 32,
+      "name": "32_house_tropical_stilt",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 1,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 792,
+      "triangleCount": 264,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          5.7,
+          4.0
+        ]
+      },
+      "heightM": 6.1,
+      "byteLength": 34412,
+      "glbPath": "assets/glb/32_house_tropical_stilt.glb"
+    },
+    {
+      "id": 33,
+      "name": "33_mobile_home_trailer",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 1,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 660,
+      "triangleCount": 220,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          3.826,
+          4.0
+        ]
+      },
+      "heightM": 4.226,
+      "byteLength": 28868,
+      "glbPath": "assets/glb/33_mobile_home_trailer.glb"
+    },
+    {
+      "id": 34,
+      "name": "34_duplex_twin",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 1104,
+      "triangleCount": 368,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          7.1,
+          4.0
+        ]
+      },
+      "heightM": 7.5,
+      "byteLength": 47504,
+      "glbPath": "assets/glb/34_duplex_twin.glb"
+    },
+    {
+      "id": 35,
+      "name": "35_rowhouse_brick_narrow",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 1476,
+      "triangleCount": 492,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          9.7,
+          4.0
+        ]
+      },
+      "heightM": 10.1,
+      "byteLength": 63148,
+      "glbPath": "assets/glb/35_rowhouse_brick_narrow.glb"
+    },
+    {
+      "id": 36,
+      "name": "36_rowhouse_brownstone",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 3,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 2232,
+      "triangleCount": 744,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          13.0,
+          4.0
+        ]
+      },
+      "heightM": 13.4,
+      "byteLength": 94896,
+      "glbPath": "assets/glb/36_rowhouse_brownstone.glb"
+    },
+    {
+      "id": 37,
+      "name": "37_rowhouse_pastel_terrace",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 1320,
+      "triangleCount": 440,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          8.8,
+          4.0
+        ]
+      },
+      "heightM": 9.2,
+      "byteLength": 56600,
+      "glbPath": "assets/glb/37_rowhouse_pastel_terrace.glb"
+    },
+    {
+      "id": 38,
+      "name": "38_apt_walkup_3story",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 3,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 1848,
+      "triangleCount": 616,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          10.68,
+          4.0
+        ]
+      },
+      "heightM": 11.08,
+      "byteLength": 78764,
+      "glbPath": "assets/glb/38_apt_walkup_3story.glb"
+    },
+    {
+      "id": 39,
+      "name": "39_apt_walkup_5story",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 3,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 2610,
+      "triangleCount": 870,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          18.75,
+          4.0
+        ]
+      },
+      "heightM": 19.15,
+      "byteLength": 110772,
+      "glbPath": "assets/glb/39_apt_walkup_5story.glb"
+    },
+    {
+      "id": 40,
+      "name": "40_apt_corner_mixed_use",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 3,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 2058,
+      "triangleCount": 686,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          13.48,
+          4.0
+        ]
+      },
+      "heightM": 13.88,
+      "byteLength": 87592,
+      "glbPath": "assets/glb/40_apt_corner_mixed_use.glb"
+    },
+    {
+      "id": 41,
+      "name": "41_apt_brutalist_slab",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 3,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 612,
+      "triangleCount": 204,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          23.4,
+          4.0
+        ]
+      },
+      "heightM": 23.8,
+      "byteLength": 26848,
+      "glbPath": "assets/glb/41_apt_brutalist_slab.glb"
+    },
+    {
+      "id": 42,
+      "name": "42_apt_commie_panelblock",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 4,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 5256,
+      "triangleCount": 1752,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          27.2,
+          4.0
+        ]
+      },
+      "heightM": 27.6,
+      "byteLength": 221912,
+      "glbPath": "assets/glb/42_apt_commie_panelblock.glb"
+    },
+    {
+      "id": 43,
+      "name": "43_apt_modern_condo",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 4,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 504,
+      "triangleCount": 168,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          30.2,
+          4.0
+        ]
+      },
+      "heightM": 30.6,
+      "byteLength": 22308,
+      "glbPath": "assets/glb/43_apt_modern_condo.glb"
+    },
+    {
+      "id": 44,
+      "name": "44_apt_courtyard_quad",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 4,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 324,
+      "triangleCount": 108,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          10.5,
+          4.0
+        ]
+      },
+      "heightM": 10.9,
+      "byteLength": 14748,
+      "glbPath": "assets/glb/44_apt_courtyard_quad.glb"
+    },
+    {
+      "id": 45,
+      "name": "45_dormitory_hall",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 4,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 1656,
+      "triangleCount": 552,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          16.0,
+          4.0
+        ]
+      },
+      "heightM": 16.4,
+      "byteLength": 70696,
+      "glbPath": "assets/glb/45_dormitory_hall.glb"
+    },
+    {
+      "id": 46,
+      "name": "46_garage_two_car",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 5,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 204,
+      "triangleCount": 68,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          4.4,
+          4.0
+        ]
+      },
+      "heightM": 4.8,
+      "byteLength": 9696,
+      "glbPath": "assets/glb/46_garage_two_car.glb"
+    },
+    {
+      "id": 47,
+      "name": "47_backyard_shed_deck",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 5,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 168,
+      "triangleCount": 56,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          3.4,
+          4.0
+        ]
+      },
+      "heightM": 3.8,
+      "byteLength": 8192,
+      "glbPath": "assets/glb/47_backyard_shed_deck.glb"
+    },
+    {
+      "id": 48,
+      "name": "48_greenhouse_residential",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 4,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 168,
+      "triangleCount": 56,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          3.8,
+          4.0
+        ]
+      },
+      "heightM": 4.2,
+      "byteLength": 8200,
+      "glbPath": "assets/glb/48_greenhouse_residential.glb"
+    },
+    {
+      "id": 49,
+      "name": "49_mansion_estate",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 5,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 1284,
+      "triangleCount": 428,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          9.2,
+          4.0
+        ]
+      },
+      "heightM": 9.6,
+      "byteLength": 55068,
+      "glbPath": "assets/glb/49_mansion_estate.glb"
+    },
+    {
+      "id": 50,
+      "name": "50_penthouse_loft",
+      "category": "batch_02_residential",
+      "tileType": "residential",
+      "densityTier": 5,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 1944,
+      "triangleCount": 648,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          14.8,
+          4.0
+        ]
+      },
+      "heightM": 15.2,
+      "byteLength": 82792,
+      "glbPath": "assets/glb/50_penthouse_loft.glb"
+    },
+    {
+      "id": 51,
+      "name": "51_shop_corner_bodega",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 1,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 330,
+      "triangleCount": 110,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          4.88,
+          4.0
+        ]
+      },
+      "heightM": 5.28,
+      "byteLength": 15000,
+      "glbPath": "assets/glb/51_shop_corner_bodega.glb"
+    },
+    {
+      "id": 52,
+      "name": "52_diner_retro",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 1,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 216,
+      "triangleCount": 72,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          5.2,
+          4.0
+        ]
+      },
+      "heightM": 5.6,
+      "byteLength": 10196,
+      "glbPath": "assets/glb/52_diner_retro.glb"
+    },
+    {
+      "id": 53,
+      "name": "53_strip_mall_unit",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 456,
+      "triangleCount": 152,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          5.4,
+          4.0
+        ]
+      },
+      "heightM": 5.8,
+      "byteLength": 20284,
+      "glbPath": "assets/glb/53_strip_mall_unit.glb"
+    },
+    {
+      "id": 54,
+      "name": "54_gas_station",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 1,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 360,
+      "triangleCount": 120,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          4.9,
+          4.0
+        ]
+      },
+      "heightM": 5.3,
+      "byteLength": 16244,
+      "glbPath": "assets/glb/54_gas_station.glb"
+    },
+    {
+      "id": 55,
+      "name": "55_bank_classical",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 972,
+      "triangleCount": 324,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          7.2,
+          4.0
+        ]
+      },
+      "heightM": 7.6,
+      "byteLength": 41960,
+      "glbPath": "assets/glb/55_bank_classical.glb"
+    },
+    {
+      "id": 56,
+      "name": "56_cinema_marquee",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 216,
+      "triangleCount": 72,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          11.2,
+          4.0
+        ]
+      },
+      "heightM": 11.6,
+      "byteLength": 10204,
+      "glbPath": "assets/glb/56_cinema_marquee.glb"
+    },
+    {
+      "id": 57,
+      "name": "57_shopping_mall_block",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 3,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 408,
+      "triangleCount": 136,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          10.4,
+          4.0
+        ]
+      },
+      "heightM": 10.8,
+      "byteLength": 18280,
+      "glbPath": "assets/glb/57_shopping_mall_block.glb"
+    },
+    {
+      "id": 58,
+      "name": "58_office_midrise_glass",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 3,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 600,
+      "triangleCount": 200,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          22.884,
+          4.0
+        ]
+      },
+      "heightM": 23.284,
+      "byteLength": 26348,
+      "glbPath": "assets/glb/58_office_midrise_glass.glb"
+    },
+    {
+      "id": 59,
+      "name": "59_office_brick_historic",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 3,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 3870,
+      "triangleCount": 1290,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          22.35,
+          4.0
+        ]
+      },
+      "heightM": 22.75,
+      "byteLength": 163700,
+      "glbPath": "assets/glb/59_office_brick_historic.glb"
+    },
+    {
+      "id": 60,
+      "name": "60_skyscraper_art_deco",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 4,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 2412,
+      "triangleCount": 804,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          54.0,
+          4.0
+        ]
+      },
+      "heightM": 54.4,
+      "byteLength": 102456,
+      "glbPath": "assets/glb/60_skyscraper_art_deco.glb"
+    },
+    {
+      "id": 61,
+      "name": "61_skyscraper_modern_glass",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 5,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 300,
+      "triangleCount": 100,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          60.0,
+          4.0
+        ]
+      },
+      "heightM": 60.4,
+      "byteLength": 13748,
+      "glbPath": "assets/glb/61_skyscraper_modern_glass.glb"
+    },
+    {
+      "id": 62,
+      "name": "62_skyscraper_twin_towers",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 5,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 936,
+      "triangleCount": 312,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          38.0,
+          4.0
+        ]
+      },
+      "heightM": 38.4,
+      "byteLength": 40468,
+      "glbPath": "assets/glb/62_skyscraper_twin_towers.glb"
+    },
+    {
+      "id": 63,
+      "name": "63_hotel_porte_cochere",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 4,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 3780,
+      "triangleCount": 1260,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          27.6,
+          4.0
+        ]
+      },
+      "heightM": 28.0,
+      "byteLength": 159912,
+      "glbPath": "assets/glb/63_hotel_porte_cochere.glb"
+    },
+    {
+      "id": 64,
+      "name": "64_city_hall_dome",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 1458,
+      "triangleCount": 486,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          15.5,
+          4.0
+        ]
+      },
+      "heightM": 15.9,
+      "byteLength": 62380,
+      "glbPath": "assets/glb/64_city_hall_dome.glb"
+    },
+    {
+      "id": 65,
+      "name": "65_police_station",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 1248,
+      "triangleCount": 416,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          12.0,
+          4.0
+        ]
+      },
+      "heightM": 12.4,
+      "byteLength": 53560,
+      "glbPath": "assets/glb/65_police_station.glb"
+    },
+    {
+      "id": 66,
+      "name": "66_fire_station",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 720,
+      "triangleCount": 240,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          12.2,
+          4.0
+        ]
+      },
+      "heightM": 12.6,
+      "byteLength": 31372,
+      "glbPath": "assets/glb/66_fire_station.glb"
+    },
+    {
+      "id": 67,
+      "name": "67_hospital_helipad",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 432,
+      "triangleCount": 144,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          17.75,
+          4.0
+        ]
+      },
+      "heightM": 18.15,
+      "byteLength": 19280,
+      "glbPath": "assets/glb/67_hospital_helipad.glb"
+    },
+    {
+      "id": 68,
+      "name": "68_school_elementary",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 1206,
+      "triangleCount": 402,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          11.8,
+          4.0
+        ]
+      },
+      "heightM": 12.2,
+      "byteLength": 51800,
+      "glbPath": "assets/glb/68_school_elementary.glb"
+    },
+    {
+      "id": 69,
+      "name": "69_library_civic",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 684,
+      "triangleCount": 228,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          8.6,
+          4.0
+        ]
+      },
+      "heightM": 9.0,
+      "byteLength": 29860,
+      "glbPath": "assets/glb/69_library_civic.glb"
+    },
+    {
+      "id": 70,
+      "name": "70_post_office",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 300,
+      "triangleCount": 100,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          6.08,
+          4.0
+        ]
+      },
+      "heightM": 6.48,
+      "byteLength": 13724,
+      "glbPath": "assets/glb/70_post_office.glb"
+    },
+    {
+      "id": 71,
+      "name": "71_church_steeple",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 636,
+      "triangleCount": 212,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          17.5,
+          4.0
+        ]
+      },
+      "heightM": 17.9,
+      "byteLength": 27848,
+      "glbPath": "assets/glb/71_church_steeple.glb"
+    },
+    {
+      "id": 72,
+      "name": "72_museum_rotunda",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 324,
+      "triangleCount": 108,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          11.2,
+          4.0
+        ]
+      },
+      "heightM": 11.6,
+      "byteLength": 14740,
+      "glbPath": "assets/glb/72_museum_rotunda.glb"
+    },
+    {
+      "id": 73,
+      "name": "73_parking_garage_multistory",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 3,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 756,
+      "triangleCount": 252,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          13.5,
+          4.0
+        ]
+      },
+      "heightM": 13.9,
+      "byteLength": 32912,
+      "glbPath": "assets/glb/73_parking_garage_multistory.glb"
+    },
+    {
+      "id": 74,
+      "name": "74_stadium_quadrant",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          17.2,
+          4.0
+        ]
+      },
+      "heightM": 17.6,
+      "byteLength": 13232,
+      "glbPath": "assets/glb/74_stadium_quadrant.glb"
+    },
+    {
+      "id": 75,
+      "name": "75_train_station_hall",
+      "category": "batch_03_commercial_civic",
+      "tileType": "commercial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 228,
+      "triangleCount": 76,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          17.5,
+          4.0
+        ]
+      },
+      "heightM": 17.9,
+      "byteLength": 10716,
+      "glbPath": "assets/glb/75_train_station_hall.glb"
+    },
+    {
+      "id": 76,
+      "name": "76_warehouse_sawtooth",
+      "category": "batch_04_industrial_infra",
+      "tileType": "warehouse",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 180,
+      "triangleCount": 60,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          6.6,
+          4.0
+        ]
+      },
+      "heightM": 7.0,
+      "byteLength": 8696,
+      "glbPath": "assets/glb/76_warehouse_sawtooth.glb"
+    },
+    {
+      "id": 77,
+      "name": "77_logistics_loading_dock",
+      "category": "batch_04_industrial_infra",
+      "tileType": "warehouse",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          6.8,
+          4.0
+        ]
+      },
+      "heightM": 7.2,
+      "byteLength": 13244,
+      "glbPath": "assets/glb/77_logistics_loading_dock.glb"
+    },
+    {
+      "id": 78,
+      "name": "78_factory_smokestacks",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 3,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 300,
+      "triangleCount": 100,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          16.5,
+          4.0
+        ]
+      },
+      "heightM": 16.9,
+      "byteLength": 13740,
+      "glbPath": "assets/glb/78_factory_smokestacks.glb"
+    },
+    {
+      "id": 79,
+      "name": "79_oil_storage_tank",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 3,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 480,
+      "triangleCount": 160,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          6.8,
+          4.0
+        ]
+      },
+      "heightM": 7.2,
+      "byteLength": 21296,
+      "glbPath": "assets/glb/79_oil_storage_tank.glb"
+    },
+    {
+      "id": 80,
+      "name": "80_spherical_gas_tank",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 3,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 504,
+      "triangleCount": 168,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          6.4,
+          4.0
+        ]
+      },
+      "heightM": 6.8,
+      "byteLength": 22308,
+      "glbPath": "assets/glb/80_spherical_gas_tank.glb"
+    },
+    {
+      "id": 81,
+      "name": "81_refinery_pipe_rack",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 4,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 516,
+      "triangleCount": 172,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          13.5,
+          4.0
+        ]
+      },
+      "heightM": 13.9,
+      "byteLength": 22816,
+      "glbPath": "assets/glb/81_refinery_pipe_rack.glb"
+    },
+    {
+      "id": 82,
+      "name": "82_power_substation",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 468,
+      "triangleCount": 156,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          5.2,
+          4.0
+        ]
+      },
+      "heightM": 5.6,
+      "byteLength": 20792,
+      "glbPath": "assets/glb/82_power_substation.glb"
+    },
+    {
+      "id": 83,
+      "name": "83_power_plant_cooling",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 540,
+      "triangleCount": 180,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          11.5,
+          4.0
+        ]
+      },
+      "heightM": 11.9,
+      "byteLength": 23824,
+      "glbPath": "assets/glb/83_power_plant_cooling.glb"
+    },
+    {
+      "id": 84,
+      "name": "84_wind_turbine",
+      "category": "batch_04_industrial_infra",
+      "tileType": "wind",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 240,
+      "triangleCount": 80,
+      "bounds": {
+        "min": [
+          -5.2,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          5.2,
+          21.5,
+          4.0
+        ]
+      },
+      "heightM": 21.9,
+      "byteLength": 11208,
+      "glbPath": "assets/glb/84_wind_turbine.glb"
+    },
+    {
+      "id": 85,
+      "name": "85_solar_array_tile",
+      "category": "batch_04_industrial_infra",
+      "tileType": "solar",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 306,
+      "triangleCount": 102,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          1.8,
+          4.0
+        ]
+      },
+      "heightM": 2.2,
+      "byteLength": 13988,
+      "glbPath": "assets/glb/85_solar_array_tile.glb"
+    },
+    {
+      "id": 86,
+      "name": "86_water_tower_stilt",
+      "category": "batch_04_industrial_infra",
+      "tileType": "water_pump",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 378,
+      "triangleCount": 126,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          14.2,
+          4.0
+        ]
+      },
+      "heightM": 14.6,
+      "byteLength": 17012,
+      "glbPath": "assets/glb/86_water_tower_stilt.glb"
+    },
+    {
+      "id": 87,
+      "name": "87_water_clarifier_basin",
+      "category": "batch_04_industrial_infra",
+      "tileType": "water_pump",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 408,
+      "triangleCount": 136,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          2.5,
+          4.0
+        ]
+      },
+      "heightM": 2.9,
+      "byteLength": 18280,
+      "glbPath": "assets/glb/87_water_clarifier_basin.glb"
+    },
+    {
+      "id": 88,
+      "name": "88_sewage_pump_station",
+      "category": "batch_04_industrial_infra",
+      "tileType": "water_pump",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 348,
+      "triangleCount": 116,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          4.88,
+          4.0
+        ]
+      },
+      "heightM": 5.28,
+      "byteLength": 15756,
+      "glbPath": "assets/glb/88_sewage_pump_station.glb"
+    },
+    {
+      "id": 89,
+      "name": "89_landfill_waste_mound",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 180,
+      "triangleCount": 60,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          2.7,
+          4.0
+        ]
+      },
+      "heightM": 3.1,
+      "byteLength": 8700,
+      "glbPath": "assets/glb/89_landfill_waste_mound.glb"
+    },
+    {
+      "id": 90,
+      "name": "90_recycling_center",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 3,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 216,
+      "triangleCount": 72,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          4.8,
+          4.0
+        ]
+      },
+      "heightM": 5.2,
+      "byteLength": 10204,
+      "glbPath": "assets/glb/90_recycling_center.glb"
+    },
+    {
+      "id": 91,
+      "name": "91_grain_silo_cluster",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 540,
+      "triangleCount": 180,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          16.2,
+          4.0
+        ]
+      },
+      "heightM": 16.6,
+      "byteLength": 23824,
+      "glbPath": "assets/glb/91_grain_silo_cluster.glb"
+    },
+    {
+      "id": 92,
+      "name": "92_construction_crane",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 324,
+      "triangleCount": 108,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          7.2,
+          19.2,
+          4.0
+        ]
+      },
+      "heightM": 19.6,
+      "byteLength": 14748,
+      "glbPath": "assets/glb/92_construction_crane.glb"
+    },
+    {
+      "id": 93,
+      "name": "93_building_under_construction",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 576,
+      "triangleCount": 192,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          12.0,
+          4.0
+        ]
+      },
+      "heightM": 12.4,
+      "byteLength": 25352,
+      "glbPath": "assets/glb/93_building_under_construction.glb"
+    },
+    {
+      "id": 94,
+      "name": "94_shipping_container_single",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 180,
+      "triangleCount": 60,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          2.7,
+          4.0
+        ]
+      },
+      "heightM": 3.1,
+      "byteLength": 8712,
+      "glbPath": "assets/glb/94_shipping_container_single.glb"
+    },
+    {
+      "id": 95,
+      "name": "95_shipping_container_stack",
+      "category": "batch_04_industrial_infra",
+      "tileType": "warehouse",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 252,
+      "triangleCount": 84,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          7.9,
+          4.0
+        ]
+      },
+      "heightM": 8.3,
+      "byteLength": 11736,
+      "glbPath": "assets/glb/95_shipping_container_stack.glb"
+    },
+    {
+      "id": 96,
+      "name": "96_lumber_yard_stack",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 1,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 216,
+      "triangleCount": 72,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          2.8,
+          4.0
+        ]
+      },
+      "heightM": 3.2,
+      "byteLength": 10208,
+      "glbPath": "assets/glb/96_lumber_yard_stack.glb"
+    },
+    {
+      "id": 97,
+      "name": "97_radio_broadcast_tower",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 1,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          22.6,
+          4.0
+        ]
+      },
+      "heightM": 23.0,
+      "byteLength": 13240,
+      "glbPath": "assets/glb/97_radio_broadcast_tower.glb"
+    },
+    {
+      "id": 98,
+      "name": "98_canal_dam_sluice",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 252,
+      "triangleCount": 84,
+      "bounds": {
+        "min": [
+          -4.0,
+          -1.8,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          1.6,
+          4.0
+        ]
+      },
+      "heightM": 3.4,
+      "byteLength": 11720,
+      "glbPath": "assets/glb/98_canal_dam_sluice.glb"
+    },
+    {
+      "id": 99,
+      "name": "99_highway_gantry_sign",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 180,
+      "triangleCount": 60,
+      "bounds": {
+        "min": [
+          -3.8,
+          0.0,
+          -0.3
+        ],
+        "max": [
+          3.8,
+          6.5,
+          0.45
+        ]
+      },
+      "heightM": 6.5,
+      "byteLength": 8700,
+      "glbPath": "assets/glb/99_highway_gantry_sign.glb"
+    },
+    {
+      "id": 100,
+      "name": "100_subway_entrance_kiosk",
+      "category": "batch_04_industrial_infra",
+      "tileType": "industrial",
+      "densityTier": 2,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 360,
+      "triangleCount": 120,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          3.4,
+          4.0
+        ]
+      },
+      "heightM": 3.8,
+      "byteLength": 16268,
+      "glbPath": "assets/glb/100_subway_entrance_kiosk.glb"
+    },
+    {
+      "id": 201,
+      "name": "201_grid_battery_bank",
+      "category": "batch_04b_clean_transit",
+      "tileType": "battery",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 612,
+      "triangleCount": 204,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          2.35,
+          4.0
+        ]
+      },
+      "heightM": 2.75,
+      "byteLength": 26848,
+      "glbPath": "assets/glb/201_grid_battery_bank.glb"
+    },
+    {
+      "id": 202,
+      "name": "202_hydro_micro_turbine",
+      "category": "batch_04b_clean_transit",
+      "tileType": "hydro",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 348,
+      "triangleCount": 116,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          3.9,
+          4.0
+        ]
+      },
+      "heightM": 4.3,
+      "byteLength": 15760,
+      "glbPath": "assets/glb/202_hydro_micro_turbine.glb"
+    },
+    {
+      "id": 203,
+      "name": "203_tram_stop_island",
+      "category": "batch_04b_clean_transit",
+      "tileType": "road",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 468,
+      "triangleCount": 156,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          2.75,
+          4.0
+        ]
+      },
+      "heightM": 3.15,
+      "byteLength": 20796,
+      "glbPath": "assets/glb/203_tram_stop_island.glb"
+    },
+    {
+      "id": 204,
+      "name": "204_rail_junction_4way",
+      "category": "batch_04b_clean_transit",
+      "tileType": "rail",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": 15,
+      "vertexCount": 756,
+      "triangleCount": 252,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          0.24,
+          4.0
+        ]
+      },
+      "heightM": 0.64,
+      "byteLength": 32900,
+      "glbPath": "assets/glb/204_rail_junction_4way.glb"
+    },
+    {
+      "id": 205,
+      "name": "205_rail_station_freight_depot",
+      "category": "batch_04b_clean_transit",
+      "tileType": "rail",
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 600,
+      "triangleCount": 200,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          6.2,
+          4.0
+        ]
+      },
+      "heightM": 6.6,
+      "byteLength": 26360,
+      "glbPath": "assets/glb/205_rail_station_freight_depot.glb"
+    },
+    {
+      "id": 101,
+      "name": "101_car_hatchback",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 396,
+      "triangleCount": 132,
+      "bounds": {
+        "min": [
+          -0.941,
+          0.0,
+          -1.75
+        ],
+        "max": [
+          0.941,
+          1.49,
+          1.75
+        ]
+      },
+      "heightM": 1.49,
+      "byteLength": 17768,
+      "glbPath": "assets/glb/101_car_hatchback.glb"
+    },
+    {
+      "id": 102,
+      "name": "102_car_sedan_90s",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 468,
+      "triangleCount": 156,
+      "bounds": {
+        "min": [
+          -0.971,
+          0.0,
+          -2.15
+        ],
+        "max": [
+          0.971,
+          1.49,
+          2.18
+        ]
+      },
+      "heightM": 1.49,
+      "byteLength": 20792,
+      "glbPath": "assets/glb/102_car_sedan_90s.glb"
+    },
+    {
+      "id": 103,
+      "name": "103_car_sports_coupe",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 396,
+      "triangleCount": 132,
+      "bounds": {
+        "min": [
+          -1.021,
+          0.0,
+          -2.1
+        ],
+        "max": [
+          1.021,
+          1.22,
+          2.1
+        ]
+      },
+      "heightM": 1.22,
+      "byteLength": 17772,
+      "glbPath": "assets/glb/103_car_sports_coupe.glb"
+    },
+    {
+      "id": 104,
+      "name": "104_car_station_wagon",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 396,
+      "triangleCount": 132,
+      "bounds": {
+        "min": [
+          -0.981,
+          0.0,
+          -2.25
+        ],
+        "max": [
+          0.981,
+          1.55,
+          2.25
+        ]
+      },
+      "heightM": 1.55,
+      "byteLength": 17776,
+      "glbPath": "assets/glb/104_car_station_wagon.glb"
+    },
+    {
+      "id": 105,
+      "name": "105_car_suv",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 432,
+      "triangleCount": 144,
+      "bounds": {
+        "min": [
+          -1.061,
+          0.0,
+          -2.42
+        ],
+        "max": [
+          1.061,
+          1.83,
+          2.25
+        ]
+      },
+      "heightM": 1.83,
+      "byteLength": 19268,
+      "glbPath": "assets/glb/105_car_suv.glb"
+    },
+    {
+      "id": 106,
+      "name": "106_truck_pickup",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 432,
+      "triangleCount": 144,
+      "bounds": {
+        "min": [
+          -1.061,
+          0.0,
+          -2.4
+        ],
+        "max": [
+          1.061,
+          1.8,
+          2.4
+        ]
+      },
+      "heightM": 1.8,
+      "byteLength": 19276,
+      "glbPath": "assets/glb/106_truck_pickup.glb"
+    },
+    {
+      "id": 107,
+      "name": "107_car_minivan",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 396,
+      "triangleCount": 132,
+      "bounds": {
+        "min": [
+          -1.021,
+          0.0,
+          -2.3
+        ],
+        "max": [
+          1.021,
+          1.78,
+          2.3
+        ]
+      },
+      "heightM": 1.78,
+      "byteLength": 17764,
+      "glbPath": "assets/glb/107_car_minivan.glb"
+    },
+    {
+      "id": 108,
+      "name": "108_taxi_yellow",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 432,
+      "triangleCount": 144,
+      "bounds": {
+        "min": [
+          -0.971,
+          0.0,
+          -2.15
+        ],
+        "max": [
+          0.971,
+          1.7,
+          2.15
+        ]
+      },
+      "heightM": 1.7,
+      "byteLength": 19276,
+      "glbPath": "assets/glb/108_taxi_yellow.glb"
+    },
+    {
+      "id": 109,
+      "name": "109_police_cruiser",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 504,
+      "triangleCount": 168,
+      "bounds": {
+        "min": [
+          -1.001,
+          0.0,
+          -2.2
+        ],
+        "max": [
+          1.001,
+          1.68,
+          2.2
+        ]
+      },
+      "heightM": 1.68,
+      "byteLength": 22308,
+      "glbPath": "assets/glb/109_police_cruiser.glb"
+    },
+    {
+      "id": 110,
+      "name": "110_ambulance_box",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 468,
+      "triangleCount": 156,
+      "bounds": {
+        "min": [
+          -1.14,
+          0.0,
+          -2.62
+        ],
+        "max": [
+          1.14,
+          2.55,
+          2.52
+        ]
+      },
+      "heightM": 2.55,
+      "byteLength": 20792,
+      "glbPath": "assets/glb/110_ambulance_box.glb"
+    },
+    {
+      "id": 111,
+      "name": "111_fire_engine",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 432,
+      "triangleCount": 144,
+      "bounds": {
+        "min": [
+          -1.221,
+          0.0,
+          -3.52
+        ],
+        "max": [
+          1.221,
+          2.75,
+          3.53
+        ]
+      },
+      "heightM": 2.75,
+      "byteLength": 19276,
+      "glbPath": "assets/glb/111_fire_engine.glb"
+    },
+    {
+      "id": 112,
+      "name": "112_bus_city_transit",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 432,
+      "triangleCount": 144,
+      "bounds": {
+        "min": [
+          -1.241,
+          0.0,
+          -4.5
+        ],
+        "max": [
+          1.241,
+          3.15,
+          4.53
+        ]
+      },
+      "heightM": 3.15,
+      "byteLength": 19288,
+      "glbPath": "assets/glb/112_bus_city_transit.glb"
+    },
+    {
+      "id": 113,
+      "name": "113_bus_articulated",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 576,
+      "triangleCount": 192,
+      "bounds": {
+        "min": [
+          -1.241,
+          0.0,
+          -5.2
+        ],
+        "max": [
+          1.241,
+          2.85,
+          5.23
+        ]
+      },
+      "heightM": 2.85,
+      "byteLength": 25336,
+      "glbPath": "assets/glb/113_bus_articulated.glb"
+    },
+    {
+      "id": 114,
+      "name": "114_bus_school",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 396,
+      "triangleCount": 132,
+      "bounds": {
+        "min": [
+          -1.201,
+          0.0,
+          -4.0
+        ],
+        "max": [
+          1.201,
+          2.75,
+          4.0
+        ]
+      },
+      "heightM": 2.75,
+      "byteLength": 17760,
+      "glbPath": "assets/glb/114_bus_school.glb"
+    },
+    {
+      "id": 115,
+      "name": "115_tram_streetcar",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 432,
+      "triangleCount": 144,
+      "bounds": {
+        "min": [
+          -1.17,
+          0.0,
+          -4.43
+        ],
+        "max": [
+          1.17,
+          4.0,
+          4.43
+        ]
+      },
+      "heightM": 4.0,
+      "byteLength": 19280,
+      "glbPath": "assets/glb/115_tram_streetcar.glb"
+    },
+    {
+      "id": 116,
+      "name": "116_truck_delivery_box",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 396,
+      "triangleCount": 132,
+      "bounds": {
+        "min": [
+          -1.18,
+          0.0,
+          -3.2
+        ],
+        "max": [
+          1.18,
+          2.95,
+          2.93
+        ]
+      },
+      "heightM": 2.95,
+      "byteLength": 17776,
+      "glbPath": "assets/glb/116_truck_delivery_box.glb"
+    },
+    {
+      "id": 117,
+      "name": "117_semi_truck_cab",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 696,
+      "triangleCount": 232,
+      "bounds": {
+        "min": [
+          -1.201,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          1.201,
+          3.4,
+          3.0
+        ]
+      },
+      "heightM": 3.4,
+      "byteLength": 30372,
+      "glbPath": "assets/glb/117_semi_truck_cab.glb"
+    },
+    {
+      "id": 118,
+      "name": "118_semi_trailer",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 396,
+      "triangleCount": 132,
+      "bounds": {
+        "min": [
+          -1.22,
+          0.0,
+          -4.6
+        ],
+        "max": [
+          1.22,
+          3.65,
+          4.6
+        ]
+      },
+      "heightM": 3.65,
+      "byteLength": 17764,
+      "glbPath": "assets/glb/118_semi_trailer.glb"
+    },
+    {
+      "id": 119,
+      "name": "119_truck_flatbed",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 432,
+      "triangleCount": 144,
+      "bounds": {
+        "min": [
+          -1.171,
+          0.0,
+          -3.2
+        ],
+        "max": [
+          1.171,
+          2.45,
+          2.93
+        ]
+      },
+      "heightM": 2.45,
+      "byteLength": 19280,
+      "glbPath": "assets/glb/119_truck_flatbed.glb"
+    },
+    {
+      "id": 120,
+      "name": "120_truck_garbage",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 432,
+      "triangleCount": 144,
+      "bounds": {
+        "min": [
+          -1.201,
+          0.0,
+          -3.4
+        ],
+        "max": [
+          1.201,
+          2.85,
+          3.03
+        ]
+      },
+      "heightM": 2.85,
+      "byteLength": 19280,
+      "glbPath": "assets/glb/120_truck_garbage.glb"
+    },
+    {
+      "id": 121,
+      "name": "121_truck_dump",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 432,
+      "triangleCount": 144,
+      "bounds": {
+        "min": [
+          -1.221,
+          0.0,
+          -2.9
+        ],
+        "max": [
+          1.221,
+          2.65,
+          2.93
+        ]
+      },
+      "heightM": 2.65,
+      "byteLength": 19276,
+      "glbPath": "assets/glb/121_truck_dump.glb"
+    },
+    {
+      "id": 122,
+      "name": "122_truck_cement_mixer",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 432,
+      "triangleCount": 144,
+      "bounds": {
+        "min": [
+          -1.201,
+          0.0,
+          -2.8
+        ],
+        "max": [
+          1.201,
+          2.75,
+          2.93
+        ]
+      },
+      "heightM": 2.75,
+      "byteLength": 19292,
+      "glbPath": "assets/glb/122_truck_cement_mixer.glb"
+    },
+    {
+      "id": 123,
+      "name": "123_forklift",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 468,
+      "triangleCount": 156,
+      "bounds": {
+        "min": [
+          -0.741,
+          0.0,
+          -1.1
+        ],
+        "max": [
+          0.741,
+          2.1,
+          2.1
+        ]
+      },
+      "heightM": 2.1,
+      "byteLength": 20780,
+      "glbPath": "assets/glb/123_forklift.glb"
+    },
+    {
+      "id": 124,
+      "name": "124_excavator",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 252,
+      "triangleCount": 84,
+      "bounds": {
+        "min": [
+          -1.25,
+          0.0,
+          -1.6
+        ],
+        "max": [
+          1.25,
+          3.2,
+          2.85
+        ]
+      },
+      "heightM": 3.2,
+      "byteLength": 11708,
+      "glbPath": "assets/glb/124_excavator.glb"
+    },
+    {
+      "id": 125,
+      "name": "125_motorcycle_scooter",
+      "category": "vehicle",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 252,
+      "triangleCount": 84,
+      "bounds": {
+        "min": [
+          -0.38,
+          0.0,
+          -1.02
+        ],
+        "max": [
+          0.38,
+          1.05,
+          1.02
+        ]
+      },
+      "heightM": 1.05,
+      "byteLength": 11728,
+      "glbPath": "assets/glb/125_motorcycle_scooter.glb"
+    },
+    {
+      "id": 126,
+      "name": "126_person_casual_a",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 252,
+      "triangleCount": 84,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.15
+        ],
+        "max": [
+          0.34,
+          1.72,
+          0.15
+        ]
+      },
+      "heightM": 1.72,
+      "byteLength": 11724,
+      "glbPath": "assets/glb/126_person_casual_a.glb"
+    },
+    {
+      "id": 127,
+      "name": "127_person_casual_b",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 252,
+      "triangleCount": 84,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.23
+        ],
+        "max": [
+          0.34,
+          1.72,
+          0.23
+        ]
+      },
+      "heightM": 1.72,
+      "byteLength": 11724,
+      "glbPath": "assets/glb/127_person_casual_b.glb"
+    },
+    {
+      "id": 128,
+      "name": "128_person_business_suit",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.22
+        ],
+        "max": [
+          0.42,
+          1.72,
+          0.22
+        ]
+      },
+      "heightM": 1.72,
+      "byteLength": 13244,
+      "glbPath": "assets/glb/128_person_business_suit.glb"
+    },
+    {
+      "id": 129,
+      "name": "129_person_office_coffee",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 312,
+      "triangleCount": 104,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.15
+        ],
+        "max": [
+          0.34,
+          1.72,
+          0.272
+        ]
+      },
+      "heightM": 1.72,
+      "byteLength": 14256,
+      "glbPath": "assets/glb/129_person_office_coffee.glb"
+    },
+    {
+      "id": 130,
+      "name": "130_person_construction",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.17
+        ],
+        "max": [
+          0.34,
+          1.78,
+          0.2
+        ]
+      },
+      "heightM": 1.78,
+      "byteLength": 13240,
+      "glbPath": "assets/glb/130_person_construction.glb"
+    },
+    {
+      "id": 131,
+      "name": "131_person_police_officer",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.17
+        ],
+        "max": [
+          0.34,
+          1.78,
+          0.2
+        ]
+      },
+      "heightM": 1.78,
+      "byteLength": 13244,
+      "glbPath": "assets/glb/131_person_police_officer.glb"
+    },
+    {
+      "id": 132,
+      "name": "132_person_firefighter",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.17
+        ],
+        "max": [
+          0.34,
+          1.78,
+          0.2
+        ]
+      },
+      "heightM": 1.78,
+      "byteLength": 13240,
+      "glbPath": "assets/glb/132_person_firefighter.glb"
+    },
+    {
+      "id": 133,
+      "name": "133_person_paramedic_doctor",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -0.42,
+          0.0,
+          -0.18
+        ],
+        "max": [
+          0.34,
+          1.72,
+          0.18
+        ]
+      },
+      "heightM": 1.72,
+      "byteLength": 13252,
+      "glbPath": "assets/glb/133_person_paramedic_doctor.glb"
+    },
+    {
+      "id": 134,
+      "name": "134_person_vendor_chef",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 336,
+      "triangleCount": 112,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.15
+        ],
+        "max": [
+          0.34,
+          1.96,
+          0.15
+        ]
+      },
+      "heightM": 1.96,
+      "byteLength": 15256,
+      "glbPath": "assets/glb/134_person_vendor_chef.glb"
+    },
+    {
+      "id": 135,
+      "name": "135_person_student_backpack",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.29
+        ],
+        "max": [
+          0.34,
+          1.72,
+          0.15
+        ]
+      },
+      "heightM": 1.72,
+      "byteLength": 13252,
+      "glbPath": "assets/glb/135_person_student_backpack.glb"
+    },
+    {
+      "id": 136,
+      "name": "136_person_kid",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -0.2448,
+          0.0,
+          -0.1512
+        ],
+        "max": [
+          0.2448,
+          1.2816,
+          0.1512
+        ]
+      },
+      "heightM": 1.282,
+      "byteLength": 13236,
+      "glbPath": "assets/glb/136_person_kid.glb"
+    },
+    {
+      "id": 137,
+      "name": "137_person_elderly_cane",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -0.323,
+          0.0,
+          -0.1425
+        ],
+        "max": [
+          0.34,
+          1.634,
+          0.2
+        ]
+      },
+      "heightM": 1.634,
+      "byteLength": 13244,
+      "glbPath": "assets/glb/137_person_elderly_cane.glb"
+    },
+    {
+      "id": 138,
+      "name": "138_person_jogger",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 252,
+      "triangleCount": 84,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.33
+        ],
+        "max": [
+          0.34,
+          1.72,
+          0.33
+        ]
+      },
+      "heightM": 1.72,
+      "byteLength": 11720,
+      "glbPath": "assets/glb/138_person_jogger.glb"
+    },
+    {
+      "id": 139,
+      "name": "139_person_cyclist",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 324,
+      "triangleCount": 108,
+      "bounds": {
+        "min": [
+          -0.26,
+          0.0,
+          -0.87
+        ],
+        "max": [
+          0.26,
+          1.68,
+          0.87
+        ]
+      },
+      "heightM": 1.68,
+      "byteLength": 14744,
+      "glbPath": "assets/glb/139_person_cyclist.glb"
+    },
+    {
+      "id": 140,
+      "name": "140_person_skateboarder",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 360,
+      "triangleCount": 120,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.42
+        ],
+        "max": [
+          0.34,
+          1.72,
+          0.42
+        ]
+      },
+      "heightM": 1.72,
+      "byteLength": 16268,
+      "glbPath": "assets/glb/140_person_skateboarder.glb"
+    },
+    {
+      "id": 141,
+      "name": "141_person_dog_walker",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 396,
+      "triangleCount": 132,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.15
+        ],
+        "max": [
+          0.75,
+          1.72,
+          1.12
+        ]
+      },
+      "heightM": 1.72,
+      "byteLength": 17776,
+      "glbPath": "assets/glb/141_person_dog_walker.glb"
+    },
+    {
+      "id": 142,
+      "name": "142_person_street_sweeper",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 360,
+      "triangleCount": 120,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.17
+        ],
+        "max": [
+          0.52,
+          1.78,
+          0.45
+        ]
+      },
+      "heightM": 1.78,
+      "byteLength": 16272,
+      "glbPath": "assets/glb/142_person_street_sweeper.glb"
+    },
+    {
+      "id": 143,
+      "name": "143_person_tourist_camera",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 324,
+      "triangleCount": 108,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.17
+        ],
+        "max": [
+          0.34,
+          1.78,
+          0.26
+        ]
+      },
+      "heightM": 1.78,
+      "byteLength": 14760,
+      "glbPath": "assets/glb/143_person_tourist_camera.glb"
+    },
+    {
+      "id": 144,
+      "name": "144_person_sitting",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 216,
+      "triangleCount": 72,
+      "bounds": {
+        "min": [
+          -0.22,
+          0.0,
+          -0.15
+        ],
+        "max": [
+          0.22,
+          1.48,
+          0.32
+        ]
+      },
+      "heightM": 1.48,
+      "byteLength": 10208,
+      "glbPath": "assets/glb/144_person_sitting.glb"
+    },
+    {
+      "id": 145,
+      "name": "145_person_waving",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 252,
+      "triangleCount": 84,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.15
+        ],
+        "max": [
+          0.34,
+          1.94,
+          0.15
+        ]
+      },
+      "heightM": 1.94,
+      "byteLength": 11720,
+      "glbPath": "assets/glb/145_person_waving.glb"
+    },
+    {
+      "id": 146,
+      "name": "146_person_courier",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 324,
+      "triangleCount": 108,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.17
+        ],
+        "max": [
+          0.34,
+          1.78,
+          0.48
+        ]
+      },
+      "heightM": 1.78,
+      "byteLength": 14744,
+      "glbPath": "assets/glb/146_person_courier.glb"
+    },
+    {
+      "id": 147,
+      "name": "147_person_traffic_cop",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 360,
+      "triangleCount": 120,
+      "bounds": {
+        "min": [
+          -0.62,
+          0.0,
+          -0.17
+        ],
+        "max": [
+          0.62,
+          1.78,
+          0.2
+        ]
+      },
+      "heightM": 1.78,
+      "byteLength": 16264,
+      "glbPath": "assets/glb/147_person_traffic_cop.glb"
+    },
+    {
+      "id": 148,
+      "name": "148_person_musician",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 324,
+      "triangleCount": 108,
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.15
+        ],
+        "max": [
+          0.55,
+          1.72,
+          0.26
+        ]
+      },
+      "heightM": 1.72,
+      "byteLength": 14748,
+      "glbPath": "assets/glb/148_person_musician.glb"
+    },
+    {
+      "id": 149,
+      "name": "149_bird_pigeon_flock",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -0.38,
+          0.04,
+          -0.32
+        ],
+        "max": [
+          0.48,
+          0.24,
+          0.56
+        ]
+      },
+      "heightM": 0.2,
+      "byteLength": 13240,
+      "glbPath": "assets/glb/149_bird_pigeon_flock.glb"
+    },
+    {
+      "id": 150,
+      "name": "150_crowd_group_three",
+      "category": "citizen",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 324,
+      "triangleCount": 108,
+      "bounds": {
+        "min": [
+          -0.77,
+          0.0,
+          -0.43
+        ],
+        "max": [
+          0.77,
+          1.68,
+          0.68
+        ]
+      },
+      "heightM": 1.68,
+      "byteLength": 14752,
+      "glbPath": "assets/glb/150_crowd_group_three.glb"
+    },
+    {
+      "id": 151,
+      "name": "151_streetlamp_single",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 192,
+      "triangleCount": 64,
+      "bounds": {
+        "min": [
+          -0.22,
+          0.0,
+          -0.1905
+        ],
+        "max": [
+          0.22,
+          5.2,
+          1.45
+        ]
+      },
+      "heightM": 5.2,
+      "byteLength": 9208,
+      "glbPath": "assets/glb/151_streetlamp_single.glb"
+    },
+    {
+      "id": 152,
+      "name": "152_streetlamp_double",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 228,
+      "triangleCount": 76,
+      "bounds": {
+        "min": [
+          -1.55,
+          0.0,
+          -0.2165
+        ],
+        "max": [
+          1.55,
+          5.6,
+          0.2165
+        ]
+      },
+      "heightM": 5.6,
+      "byteLength": 10724,
+      "glbPath": "assets/glb/152_streetlamp_double.glb"
+    },
+    {
+      "id": 153,
+      "name": "153_traffic_light_pole",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 240,
+      "triangleCount": 80,
+      "bounds": {
+        "min": [
+          -0.22,
+          0.0,
+          -0.1212
+        ],
+        "max": [
+          0.22,
+          5.4,
+          3.2
+        ]
+      },
+      "heightM": 5.4,
+      "byteLength": 11224,
+      "glbPath": "assets/glb/153_traffic_light_pole.glb"
+    },
+    {
+      "id": 154,
+      "name": "154_pedestrian_signal",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 132,
+      "triangleCount": 44,
+      "bounds": {
+        "min": [
+          -0.2,
+          0.0,
+          -0.15
+        ],
+        "max": [
+          0.2,
+          2.6,
+          0.23
+        ]
+      },
+      "heightM": 2.6,
+      "byteLength": 6684,
+      "glbPath": "assets/glb/154_pedestrian_signal.glb"
+    },
+    {
+      "id": 155,
+      "name": "155_sign_stop",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 72,
+      "triangleCount": 24,
+      "bounds": {
+        "min": [
+          -0.3511,
+          0.0,
+          -0.04
+        ],
+        "max": [
+          0.3511,
+          2.8011,
+          0.06
+        ]
+      },
+      "heightM": 2.801,
+      "byteLength": 4152,
+      "glbPath": "assets/glb/155_sign_stop.glb"
+    },
+    {
+      "id": 156,
+      "name": "156_sign_speed_limit",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 108,
+      "triangleCount": 36,
+      "bounds": {
+        "min": [
+          -0.3,
+          0.0,
+          -0.04
+        ],
+        "max": [
+          0.3,
+          2.75,
+          0.1
+        ]
+      },
+      "heightM": 2.75,
+      "byteLength": 5672,
+      "glbPath": "assets/glb/156_sign_speed_limit.glb"
+    },
+    {
+      "id": 157,
+      "name": "157_sign_street_name",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 132,
+      "triangleCount": 44,
+      "bounds": {
+        "min": [
+          -0.55,
+          0.0,
+          -0.55
+        ],
+        "max": [
+          0.55,
+          3.06,
+          0.55
+        ]
+      },
+      "heightM": 3.06,
+      "byteLength": 6684,
+      "glbPath": "assets/glb/157_sign_street_name.glb"
+    },
+    {
+      "id": 158,
+      "name": "158_bus_stop_shelter",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -1.7,
+          0.0,
+          -0.85
+        ],
+        "max": [
+          1.7,
+          2.52,
+          0.85
+        ]
+      },
+      "heightM": 2.52,
+      "byteLength": 13236,
+      "glbPath": "assets/glb/158_bus_stop_shelter.glb"
+    },
+    {
+      "id": 159,
+      "name": "159_park_bench",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 144,
+      "triangleCount": 48,
+      "bounds": {
+        "min": [
+          -0.95,
+          0.0,
+          -0.28
+        ],
+        "max": [
+          0.95,
+          0.98,
+          0.28
+        ]
+      },
+      "heightM": 0.98,
+      "byteLength": 7176,
+      "glbPath": "assets/glb/159_park_bench.glb"
+    },
+    {
+      "id": 160,
+      "name": "160_picnic_table",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 180,
+      "triangleCount": 60,
+      "bounds": {
+        "min": [
+          -1.0,
+          0.0,
+          -0.92
+        ],
+        "max": [
+          1.0,
+          0.8,
+          0.92
+        ]
+      },
+      "heightM": 0.8,
+      "byteLength": 8688,
+      "glbPath": "assets/glb/160_picnic_table.glb"
+    },
+    {
+      "id": 161,
+      "name": "161_trash_bin",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 168,
+      "triangleCount": 56,
+      "bounds": {
+        "min": [
+          -0.32,
+          0.0,
+          -0.32
+        ],
+        "max": [
+          0.32,
+          1.06,
+          0.32
+        ]
+      },
+      "heightM": 1.06,
+      "byteLength": 8180,
+      "glbPath": "assets/glb/161_trash_bin.glb"
+    },
+    {
+      "id": 162,
+      "name": "162_dumpster_alley",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 216,
+      "triangleCount": 72,
+      "bounds": {
+        "min": [
+          -1.04,
+          0.0,
+          -0.68
+        ],
+        "max": [
+          1.04,
+          1.35,
+          0.68
+        ]
+      },
+      "heightM": 1.35,
+      "byteLength": 10208,
+      "glbPath": "assets/glb/162_dumpster_alley.glb"
+    },
+    {
+      "id": 163,
+      "name": "163_mailbox_classic",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 72,
+      "triangleCount": 24,
+      "bounds": {
+        "min": [
+          -0.32,
+          0.0,
+          -0.32
+        ],
+        "max": [
+          0.32,
+          1.15,
+          0.32
+        ]
+      },
+      "heightM": 1.15,
+      "byteLength": 4156,
+      "glbPath": "assets/glb/163_mailbox_classic.glb"
+    },
+    {
+      "id": 164,
+      "name": "164_newspaper_box",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 72,
+      "triangleCount": 24,
+      "bounds": {
+        "min": [
+          -0.26,
+          0.0,
+          -0.24
+        ],
+        "max": [
+          0.26,
+          1.05,
+          0.27
+        ]
+      },
+      "heightM": 1.05,
+      "byteLength": 4152,
+      "glbPath": "assets/glb/164_newspaper_box.glb"
+    },
+    {
+      "id": 165,
+      "name": "165_payphone_booth",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 108,
+      "triangleCount": 36,
+      "bounds": {
+        "min": [
+          -0.52,
+          0.0,
+          -0.52
+        ],
+        "max": [
+          0.52,
+          2.4,
+          0.52
+        ]
+      },
+      "heightM": 2.4,
+      "byteLength": 5672,
+      "glbPath": "assets/glb/165_payphone_booth.glb"
+    },
+    {
+      "id": 166,
+      "name": "166_fire_hydrant",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -0.26,
+          0.0,
+          -0.22
+        ],
+        "max": [
+          0.26,
+          0.88,
+          0.22
+        ]
+      },
+      "heightM": 0.88,
+      "byteLength": 13228,
+      "glbPath": "assets/glb/166_fire_hydrant.glb"
+    },
+    {
+      "id": 167,
+      "name": "167_parking_meter",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 96,
+      "triangleCount": 32,
+      "bounds": {
+        "min": [
+          -0.14,
+          0.0,
+          -0.08
+        ],
+        "max": [
+          0.14,
+          1.45,
+          0.08
+        ]
+      },
+      "heightM": 1.45,
+      "byteLength": 5160,
+      "glbPath": "assets/glb/167_parking_meter.glb"
+    },
+    {
+      "id": 168,
+      "name": "168_bollard_steel",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 168,
+      "triangleCount": 56,
+      "bounds": {
+        "min": [
+          -0.1,
+          0.0,
+          -0.1
+        ],
+        "max": [
+          0.1,
+          0.9,
+          0.1
+        ]
+      },
+      "heightM": 0.9,
+      "byteLength": 8184,
+      "glbPath": "assets/glb/168_bollard_steel.glb"
+    },
+    {
+      "id": 169,
+      "name": "169_jersey_barrier",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 72,
+      "triangleCount": 24,
+      "bounds": {
+        "min": [
+          -1.25,
+          0.0,
+          -0.32
+        ],
+        "max": [
+          1.25,
+          0.85,
+          0.32
+        ]
+      },
+      "heightM": 0.85,
+      "byteLength": 4152,
+      "glbPath": "assets/glb/169_jersey_barrier.glb"
+    },
+    {
+      "id": 170,
+      "name": "170_traffic_cone",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -0.22,
+          0.0,
+          -0.22
+        ],
+        "max": [
+          0.22,
+          0.75,
+          0.22
+        ]
+      },
+      "heightM": 0.75,
+      "byteLength": 13228,
+      "glbPath": "assets/glb/170_traffic_cone.glb"
+    },
+    {
+      "id": 171,
+      "name": "171_construction_barricade",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 216,
+      "triangleCount": 72,
+      "bounds": {
+        "min": [
+          -1.0,
+          0.0,
+          -0.35
+        ],
+        "max": [
+          1.0,
+          1.0,
+          0.35
+        ]
+      },
+      "heightM": 1.0,
+      "byteLength": 10220,
+      "glbPath": "assets/glb/171_construction_barricade.glb"
+    },
+    {
+      "id": 172,
+      "name": "172_fence_chainlink",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 252,
+      "triangleCount": 84,
+      "bounds": {
+        "min": [
+          -2.0,
+          0.0,
+          -0.0433
+        ],
+        "max": [
+          2.0,
+          2.0,
+          0.0433
+        ]
+      },
+      "heightM": 2.0,
+      "byteLength": 11724,
+      "glbPath": "assets/glb/172_fence_chainlink.glb"
+    },
+    {
+      "id": 173,
+      "name": "173_wall_brick_garden",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 144,
+      "triangleCount": 48,
+      "bounds": {
+        "min": [
+          -2.05,
+          0.0,
+          -0.24
+        ],
+        "max": [
+          2.05,
+          1.75,
+          0.24
+        ]
+      },
+      "heightM": 1.75,
+      "byteLength": 7188,
+      "glbPath": "assets/glb/173_wall_brick_garden.glb"
+    },
+    {
+      "id": 174,
+      "name": "174_fence_wrought_iron",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 684,
+      "triangleCount": 228,
+      "bounds": {
+        "min": [
+          -2.0,
+          0.0,
+          -0.2
+        ],
+        "max": [
+          2.0,
+          1.65,
+          0.2
+        ]
+      },
+      "heightM": 1.65,
+      "byteLength": 29872,
+      "glbPath": "assets/glb/174_fence_wrought_iron.glb"
+    },
+    {
+      "id": 175,
+      "name": "175_rooftop_ac_unit",
+      "category": "street_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 240,
+      "triangleCount": 80,
+      "bounds": {
+        "min": [
+          -0.9,
+          0.0,
+          -0.7
+        ],
+        "max": [
+          1.45,
+          1.12,
+          0.7
+        ]
+      },
+      "heightM": 1.12,
+      "byteLength": 11216,
+      "glbPath": "assets/glb/175_rooftop_ac_unit.glb"
+    },
+    {
+      "id": 176,
+      "name": "176_tree_oak_a",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -1.65,
+          0.0,
+          -1.65
+        ],
+        "max": [
+          1.65,
+          5.4,
+          1.65
+        ]
+      },
+      "heightM": 5.4,
+      "byteLength": 13224,
+      "glbPath": "assets/glb/176_tree_oak_a.glb"
+    },
+    {
+      "id": 177,
+      "name": "177_tree_oak_b",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 132,
+      "triangleCount": 44,
+      "bounds": {
+        "min": [
+          -1.6,
+          0.0,
+          -1.6
+        ],
+        "max": [
+          1.6,
+          6.2,
+          1.6
+        ]
+      },
+      "heightM": 6.2,
+      "byteLength": 6668,
+      "glbPath": "assets/glb/177_tree_oak_b.glb"
+    },
+    {
+      "id": 178,
+      "name": "178_tree_pine",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 240,
+      "triangleCount": 80,
+      "bounds": {
+        "min": [
+          -1.4416,
+          0.0,
+          -1.5599
+        ],
+        "max": [
+          1.6,
+          6.2,
+          1.5599
+        ]
+      },
+      "heightM": 6.2,
+      "byteLength": 11212,
+      "glbPath": "assets/glb/178_tree_pine.glb"
+    },
+    {
+      "id": 179,
+      "name": "179_tree_palm",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 336,
+      "triangleCount": 112,
+      "bounds": {
+        "min": [
+          -1.68,
+          0.0,
+          -1.9053
+        ],
+        "max": [
+          2.72,
+          5.75,
+          1.9053
+        ]
+      },
+      "heightM": 5.75,
+      "byteLength": 15244,
+      "glbPath": "assets/glb/179_tree_palm.glb"
+    },
+    {
+      "id": 180,
+      "name": "180_planter_box_shrub",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 108,
+      "triangleCount": 36,
+      "bounds": {
+        "min": [
+          -0.75,
+          0.0,
+          -0.75
+        ],
+        "max": [
+          0.75,
+          1.35,
+          0.75
+        ]
+      },
+      "heightM": 1.35,
+      "byteLength": 5676,
+      "glbPath": "assets/glb/180_planter_box_shrub.glb"
+    },
+    {
+      "id": 181,
+      "name": "181_hedge_straight",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 72,
+      "triangleCount": 24,
+      "bounds": {
+        "min": [
+          -2.0,
+          0.0,
+          -0.45
+        ],
+        "max": [
+          2.0,
+          1.25,
+          0.45
+        ]
+      },
+      "heightM": 1.25,
+      "byteLength": 4152,
+      "glbPath": "assets/glb/181_hedge_straight.glb"
+    },
+    {
+      "id": 182,
+      "name": "182_flowerbed_patch",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 324,
+      "triangleCount": 108,
+      "bounds": {
+        "min": [
+          -1.4,
+          0.0,
+          -1.0
+        ],
+        "max": [
+          1.4,
+          0.5,
+          1.0
+        ]
+      },
+      "heightM": 0.5,
+      "byteLength": 14740,
+      "glbPath": "assets/glb/182_flowerbed_patch.glb"
+    },
+    {
+      "id": 183,
+      "name": "183_rock_boulder_cluster",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 108,
+      "triangleCount": 36,
+      "bounds": {
+        "min": [
+          -1.1,
+          0.0,
+          -0.9
+        ],
+        "max": [
+          1.2,
+          0.95,
+          1.1
+        ]
+      },
+      "heightM": 0.95,
+      "byteLength": 5680,
+      "glbPath": "assets/glb/183_rock_boulder_cluster.glb"
+    },
+    {
+      "id": 184,
+      "name": "184_park_fountain_tiered",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 552,
+      "triangleCount": 184,
+      "bounds": {
+        "min": [
+          -2.0,
+          0.0,
+          -1.9021
+        ],
+        "max": [
+          2.0,
+          2.25,
+          1.9021
+        ]
+      },
+      "heightM": 2.25,
+      "byteLength": 24340,
+      "glbPath": "assets/glb/184_park_fountain_tiered.glb"
+    },
+    {
+      "id": 185,
+      "name": "185_civic_statue_plinth",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 180,
+      "triangleCount": 60,
+      "bounds": {
+        "min": [
+          -1.1,
+          0.0,
+          -1.1
+        ],
+        "max": [
+          1.1,
+          4.02,
+          1.1
+        ]
+      },
+      "heightM": 4.02,
+      "byteLength": 8700,
+      "glbPath": "assets/glb/185_civic_statue_plinth.glb"
+    },
+    {
+      "id": 186,
+      "name": "186_playground_slide",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 48,
+      "triangleCount": 16,
+      "bounds": {
+        "min": [
+          -0.45,
+          0.0,
+          -0.9
+        ],
+        "max": [
+          0.45,
+          1.6,
+          1.6
+        ]
+      },
+      "heightM": 1.6,
+      "byteLength": 3144,
+      "glbPath": "assets/glb/186_playground_slide.glb"
+    },
+    {
+      "id": 187,
+      "name": "187_playground_swings",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 396,
+      "triangleCount": 132,
+      "bounds": {
+        "min": [
+          -1.6,
+          0.0,
+          -0.9
+        ],
+        "max": [
+          1.6,
+          2.56,
+          0.9
+        ]
+      },
+      "heightM": 2.56,
+      "byteLength": 17772,
+      "glbPath": "assets/glb/187_playground_swings.glb"
+    },
+    {
+      "id": 188,
+      "name": "188_playground_seesaw",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 48,
+      "triangleCount": 16,
+      "bounds": {
+        "min": [
+          -1.5,
+          0.0,
+          -0.22
+        ],
+        "max": [
+          1.5,
+          0.88,
+          0.22
+        ]
+      },
+      "heightM": 0.88,
+      "byteLength": 3144,
+      "glbPath": "assets/glb/188_playground_seesaw.glb"
+    },
+    {
+      "id": 189,
+      "name": "189_basketball_hoop",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 168,
+      "triangleCount": 56,
+      "bounds": {
+        "min": [
+          -0.75,
+          0.0,
+          -0.6693
+        ],
+        "max": [
+          0.75,
+          3.65,
+          0.45
+        ]
+      },
+      "heightM": 3.65,
+      "byteLength": 8196,
+      "glbPath": "assets/glb/189_basketball_hoop.glb"
+    },
+    {
+      "id": 190,
+      "name": "190_tennis_court_tile",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 288,
+      "triangleCount": 96,
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.4,
+          -4.0
+        ],
+        "max": [
+          4.0,
+          1.02,
+          4.0
+        ]
+      },
+      "heightM": 1.42,
+      "byteLength": 13236,
+      "glbPath": "assets/glb/190_tennis_court_tile.glb"
+    },
+    {
+      "id": 191,
+      "name": "191_park_gazebo",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 414,
+      "triangleCount": 138,
+      "bounds": {
+        "min": [
+          -2.6,
+          0.0,
+          -2.6
+        ],
+        "max": [
+          2.6,
+          4.3,
+          2.6
+        ]
+      },
+      "heightM": 4.3,
+      "byteLength": 18516,
+      "glbPath": "assets/glb/191_park_gazebo.glb"
+    },
+    {
+      "id": 192,
+      "name": "192_food_cart_hotdog",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 318,
+      "triangleCount": 106,
+      "bounds": {
+        "min": [
+          -1.1,
+          0.0,
+          -1.1
+        ],
+        "max": [
+          1.1,
+          2.65,
+          1.1
+        ]
+      },
+      "heightM": 2.65,
+      "byteLength": 14492,
+      "glbPath": "assets/glb/192_food_cart_hotdog.glb"
+    },
+    {
+      "id": 193,
+      "name": "193_cafe_umbrella_table",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 318,
+      "triangleCount": 106,
+      "bounds": {
+        "min": [
+          -1.25,
+          0.0,
+          -1.25
+        ],
+        "max": [
+          1.25,
+          2.55,
+          1.25
+        ]
+      },
+      "heightM": 2.55,
+      "byteLength": 14504,
+      "glbPath": "assets/glb/193_cafe_umbrella_table.glb"
+    },
+    {
+      "id": 194,
+      "name": "194_billboard_standalone",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 192,
+      "triangleCount": 64,
+      "bounds": {
+        "min": [
+          -3.6,
+          0.0,
+          -0.36
+        ],
+        "max": [
+          3.6,
+          8.6,
+          0.36
+        ]
+      },
+      "heightM": 8.6,
+      "byteLength": 9208,
+      "glbPath": "assets/glb/194_billboard_standalone.glb"
+    },
+    {
+      "id": 195,
+      "name": "195_rooftop_neon_sign",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 180,
+      "triangleCount": 60,
+      "bounds": {
+        "min": [
+          -2.6,
+          0.0,
+          -0.2
+        ],
+        "max": [
+          2.6,
+          3.2,
+          0.22
+        ]
+      },
+      "heightM": 3.2,
+      "byteLength": 8696,
+      "glbPath": "assets/glb/195_rooftop_neon_sign.glb"
+    },
+    {
+      "id": 196,
+      "name": "196_rooftop_water_tank",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 306,
+      "triangleCount": 102,
+      "bounds": {
+        "min": [
+          -1.02,
+          0.0,
+          -0.9701
+        ],
+        "max": [
+          1.02,
+          3.9,
+          0.9701
+        ]
+      },
+      "heightM": 3.9,
+      "byteLength": 14000,
+      "glbPath": "assets/glb/196_rooftop_water_tank.glb"
+    },
+    {
+      "id": 197,
+      "name": "197_rooftop_satellite_dish",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 180,
+      "triangleCount": 60,
+      "bounds": {
+        "min": [
+          -0.85,
+          0.0,
+          -0.7
+        ],
+        "max": [
+          0.85,
+          1.65,
+          1.0
+        ]
+      },
+      "heightM": 1.65,
+      "byteLength": 8708,
+      "glbPath": "assets/glb/197_rooftop_satellite_dish.glb"
+    },
+    {
+      "id": 198,
+      "name": "198_rooftop_solar_heater",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 78,
+      "triangleCount": 26,
+      "bounds": {
+        "min": [
+          -0.9,
+          0.0,
+          -0.75
+        ],
+        "max": [
+          0.9,
+          1.4,
+          0.7
+        ]
+      },
+      "heightM": 1.4,
+      "byteLength": 4412,
+      "glbPath": "assets/glb/198_rooftop_solar_heater.glb"
+    },
+    {
+      "id": 199,
+      "name": "199_crates_pallets_stack",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 144,
+      "triangleCount": 48,
+      "bounds": {
+        "min": [
+          -1.0,
+          0.0,
+          -0.8
+        ],
+        "max": [
+          1.0,
+          1.55,
+          0.8
+        ]
+      },
+      "heightM": 1.55,
+      "byteLength": 7192,
+      "glbPath": "assets/glb/199_crates_pallets_stack.glb"
+    },
+    {
+      "id": 200,
+      "name": "200_market_stall_tent",
+      "category": "nature_rooftop_prop",
+      "tileType": null,
+      "densityTier": null,
+      "footprint": "1x1",
+      "autotileMask": null,
+      "vertexCount": 204,
+      "triangleCount": 68,
+      "bounds": {
+        "min": [
+          -1.55,
+          0.0,
+          -1.05
+        ],
+        "max": [
+          1.55,
+          2.95,
+          1.05
+        ]
+      },
+      "heightM": 2.95,
+      "byteLength": 9708,
+      "glbPath": "assets/glb/200_market_stall_tent.glb"
+    }
+  ]
+}

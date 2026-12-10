@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { VALID_TILE_TYPES } from '../src/grid.js';
-import { COMMODITIES } from '../src/economy.js';
-import { computeReplayHash, listScenarios, loadScenarioSimulation } from '../src/scenarios.js';
-import { createAppServer } from '../src/server.js';
+import { VALID_TILE_TYPES } from '../dist/grid.js';
+import { COMMODITIES } from '../dist/economy.js';
+import { computeReplayHash, listScenarios, loadScenarioSimulation } from '../dist/scenarios.js';
+import { createAppServer } from '../dist/server.js';
 
 async function withServer(fn) {
   const server = createAppServer();

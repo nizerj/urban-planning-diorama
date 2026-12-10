@@ -1,4 +1,4 @@
-# Civic Grid Colony
+# Urban Planning Diorama
 
 Deterministic clean-energy urban and colony logistics simulation built on Node 22 and Vanilla JS/HTML Canvas.
 

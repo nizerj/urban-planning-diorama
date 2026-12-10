@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DeterministicRng } from '../src/prng.js';
+import { DeterministicRng } from '../dist/prng.js';
 
 test('DeterministicRng produces identical sequences for the same seed', () => {
   const a = new DeterministicRng(4242);

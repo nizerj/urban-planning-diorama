@@ -48,6 +48,15 @@ PALETTE = {
 }
 
 
+EMISSIVE_MATERIALS = frozenset({
+    "window_glass",
+    "glass_bright",
+    "neon_cyan",
+    "neon_pink",
+    "neon_amber",
+})
+
+
 def write_mtl(out_dir):
     path = os.path.join(out_dir, "ps1_city_palette.mtl")
     with open(path, "w", encoding="utf-8") as f:
@@ -148,6 +157,67 @@ class ObjMesh:
             xa, za = pts_xz[i]
             xb, zb = pts_xz[(i + 1) % n]
             self.add_poly([(xa, y0, za), (xb, y0, zb), (xb, y1, zb), (xa, y1, za)], mat)
+
+    def add_angled_strip(self, p0, p1, width, y0, y1, mat):
+        """Boxy strip between 2D XZ points p0 and p1."""
+        dx, dz = p1[0] - p0[0], p1[1] - p0[1]
+        l = math.hypot(dx, dz)
+        if l < 1e-6:
+            return
+        nx, nz = (-dz / l) * (width * 0.5), (dx / l) * (width * 0.5)
+        poly = [
+            (p0[0] + nx, p0[1] + nz),
+            (p1[0] + nx, p1[1] + nz),
+            (p1[0] - nx, p1[1] - nz),
+            (p0[0] - nx, p0[1] - nz),
+        ]
+        self.add_prism(poly, y0, y1, mat)
+
+    def compute_vertex_ao(self, pos, norm):
+        """Analytical per-vertex AO factor for PS1 architectural miniatures."""
+        y = pos[1]
+        ny = norm[1]
+        if y <= 0.25:
+            return 0.72
+        if ny < -0.25:
+            return 0.80
+        if ny > 0.65:
+            return 1.05
+        return 0.94
+
+    def compute_baked_ao(self):
+        """Return triangulated flat-shaded vertex data with baked AO and emissive alpha.
+
+        Returns (positions, normals, colors_rgba, indices) where each triangle has
+        3 unique vertices so flat normals and per-material colors are preserved.
+        """
+        positions = []
+        normals = []
+        colors = []
+        indices = []
+
+        for mat, faces in self.faces_by_mat.items():
+            base_rgb = PALETTE.get(mat, (0.8, 0.8, 0.8))
+            emissive = 1.0 if mat in EMISSIVE_MATERIALS else 0.0
+            for face in faces:
+                if len(face) < 3:
+                    continue
+                # Fan triangulation from vertex 0
+                for i in range(1, len(face) - 1):
+                    tri = (face[0], face[i], face[i + 1])
+                    for vi, _ti, ni in tri:
+                        pos = self.verts[vi - 1]
+                        norm = self.norms[ni - 1]
+                        ao = self.compute_vertex_ao(pos, norm)
+                        r = min(1.0, max(0.0, base_rgb[0] * ao))
+                        g = min(1.0, max(0.0, base_rgb[1] * ao))
+                        b = min(1.0, max(0.0, base_rgb[2] * ao))
+                        indices.append(len(positions))
+                        positions.append(pos)
+                        normals.append(norm)
+                        colors.append((r, g, b, emissive))
+
+        return positions, normals, colors, indices
 
     def add_cylinder(self, cx, cz, y0, y1, r, segs, mat, r_top=None):
         rt = r if r_top is None else r_top
@@ -273,10 +343,13 @@ def add_person(m, shirt="stucco_blue", pants="denim_blue", skin="skin_light", ha
         m.add_box(-0.17 * s, 1.66 * s, -0.17 * s, 0.17 * s, 1.78 * s, 0.20 * s, hat)
 
 
-def export_batch(folder, models):
+def export_batch(folder, models, write_files=True):
+    if not write_files:
+        return models
     out_dir = os.path.join("ps1_city_assets", folder)
     os.makedirs(out_dir, exist_ok=True)
     write_mtl(out_dir)
     for mdl in models:
         mdl.save(out_dir)
     print(f"Generated {len(models)} models in '{out_dir}'.")
+    return models

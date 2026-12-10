@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CityGrid, TILE_DEFS } from '../src/grid.js';
+import { CityGrid, TILE_DEFS } from '../dist/grid.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURE_PATH = path.resolve(__dirname, '..', 'fixtures', 'starter-valley.json');

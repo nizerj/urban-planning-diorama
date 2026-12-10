@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CityGrid } from '../src/grid.js';
-import { ColonySimulation } from '../src/simulation.js';
-import { loadStarterSimulation } from '../src/server.js';
+import { CityGrid } from '../dist/grid.js';
+import { ColonySimulation } from '../dist/simulation.js';
+import { loadStarterSimulation } from '../dist/server.js';
 
 test('ColonySimulation is byte-identical across independent runs with the same seed', () => {
   const simA = loadStarterSimulation();

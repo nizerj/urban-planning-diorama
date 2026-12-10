@@ -1,10 +1,11 @@
+import math
 from ps1_core import (
     ObjMesh, add_lot_pad, add_windows, add_window_bands,
     add_rooftop_ac, add_rooftop_water_tower, add_wheel, export_batch
 )
 
 
-def build_batch_2():
+def build_batch_2(write_files=True):
     models = []
 
     # 26. Suburban Gable House
@@ -262,10 +263,10 @@ def build_batch_2():
     add_windows(m, -3.5, -3.5, 3.5, 3.5, 0.3, 3, 3.5)
     models.append(m)
 
-    export_batch("batch_02_residential", models)
+    return export_batch("batch_02_residential", models, write_files=write_files)
 
 
-def build_batch_3():
+def build_batch_3(write_files=True):
     models = []
 
     # 51. Corner Bodega
@@ -521,10 +522,10 @@ def build_batch_3():
     m.add_gable_roof(-1.1, 1.7, 1.1, 3.7, 15.0, 17.5, "roof_slate", "z")
     models.append(m)
 
-    export_batch("batch_03_commercial_civic", models)
+    return export_batch("batch_03_commercial_civic", models, write_files=write_files)
 
 
-def build_batch_4():
+def build_batch_4(write_files=True):
     models = []
 
     # 76. Sawtooth Warehouse
@@ -776,10 +777,10 @@ def build_batch_4():
     m.add_box(-0.25, 0.1, 2.6, 0.25, 3.4, 3.0, "police_blue")
     models.append(m)
 
-    export_batch("batch_04_industrial_infra", models)
+    return export_batch("batch_04_industrial_infra", models, write_files=write_files)
 
 
-def build_batch_5():
+def build_batch_5(write_files=True):
     models = []
 
     def add_car_wheels(m, x_off=0.82, z_f=1.25, z_r=-1.25, r=0.32):
@@ -1018,7 +1019,89 @@ def build_batch_5():
     m.add_box(-0.38, 0.95, 0.45, 0.38, 1.05, 0.60, "steel_gray")
     models.append(m)
 
-    export_batch("batch_05_vehicles", models)
+    return export_batch("batch_05_vehicles", models, write_files=write_files)
+
+
+def build_batch_4b(write_files=True):
+    models = []
+
+    # 201. Grid Battery Bank (modular shipping-container battery packs with neon_cyan status bars)
+    m = ObjMesh("201_grid_battery_bank")
+    add_lot_pad(m, "concrete_sidewalk")
+    for bz in (-2.0, 0.0, 2.0):
+        m.add_box(-3.1, 0.1, bz - 0.72, 2.6, 2.3, bz + 0.72, "ambulance_white")
+        m.add_box(-3.12, 2.1, bz - 0.74, 2.62, 2.35, bz + 0.74, "roof_slate")
+        m.add_box(-2.8, 1.55, bz + 0.72, -1.6, 1.78, bz + 0.76, "neon_cyan")
+        m.add_box(-2.8, 1.55, bz - 0.76, -1.6, 1.78, bz - 0.72, "neon_cyan")
+        # Inverter cabinet
+        m.add_box(2.75, 0.1, bz - 0.48, 3.45, 1.7, bz + 0.48, "steel_gray")
+    models.append(m)
+
+    # 202. Hydro Micro-Turbine (concrete sluice + turbine housing on water_blue channel)
+    m = ObjMesh("202_hydro_micro_turbine")
+    m.add_box(-4.0, -0.4, -4.0, 4.0, 0.0, 4.0, "concrete_dark")
+    m.add_box(-4.0, 0.0, -2.1, 4.0, 0.12, 2.1, "water_blue")
+    # Concrete sluice walls
+    m.add_box(-4.0, 0.0, -4.0, 4.0, 1.35, -2.1, "concrete_sidewalk")
+    m.add_box(-4.0, 0.0, 2.1, 4.0, 1.35, 4.0, "concrete_sidewalk")
+    # Dam weir & turbine powerhouse
+    m.add_box(-0.9, 0.12, -2.1, 0.9, 1.55, 2.1, "concrete_light")
+    m.add_box(-1.3, 1.55, -1.4, 1.3, 3.1, 1.4, "steel_gray")
+    m.add_gable_roof(-1.4, -1.5, 1.4, 1.5, 3.1, 3.9, "roof_slate", "x")
+    m.add_cylinder(0.0, 0.0, 0.3, 1.4, 0.85, 10, "metal_dark")
+    models.append(m)
+
+    # 203. Tram Stop Island (sheltered center-median boarding platform)
+    m = ObjMesh("203_tram_stop_island")
+    m.add_box(-4.0, -0.4, -4.0, 4.0, 0.0, 4.0, "asphalt_dark")
+    # Outer rail tracks along Z
+    for rx in (-2.5, -1.5, 1.5, 2.5):
+        m.add_box(rx - 0.07, 0.0, -4.0, rx + 0.07, 0.10, 4.0, "steel_gray")
+    # Center island platform
+    m.add_box(-1.05, 0.0, -3.5, 1.05, 0.28, 3.5, "concrete_sidewalk")
+    m.add_box(-1.05, 0.28, -3.5, -0.92, 0.30, 3.5, "paint_yellow")
+    m.add_box(0.92, 0.28, -3.5, 1.05, 0.30, 3.5, "paint_yellow")
+    # Shelter canopy
+    for pz in (-2.2, 0.0, 2.2):
+        m.add_box(-0.1, 0.28, pz - 0.1, 0.1, 2.6, pz + 0.1, "metal_dark")
+    m.add_box(-0.95, 2.55, -2.7, 0.95, 2.75, 2.7, "glass_bright")
+    m.add_box(-0.25, 1.6, -2.9, 0.25, 2.2, -2.84, "neon_amber")
+    models.append(m)
+
+    # 204. Rail Junction 4-Way
+    m = ObjMesh("204_rail_junction_4way")
+    m.add_box(-4.0, -0.4, -4.0, 4.0, 0.0, 4.0, "dirt_brown")
+    m.add_box(-1.6, 0.0, -4.0, 1.6, 0.08, 4.0, "concrete_dark")
+    m.add_box(-4.0, 0.0, -1.6, 4.0, 0.08, 1.6, "concrete_dark")
+    # Sleepers
+    for i in range(-3, 4):
+        pos = i * 1.05
+        m.add_box(-1.15, 0.08, pos - 0.14, 1.15, 0.14, pos + 0.14, "wood_brown")
+        m.add_box(pos - 0.14, 0.08, -1.15, pos + 0.14, 0.14, 1.15, "wood_brown")
+    # Crossing rails
+    for offset in (-0.65, 0.65):
+        m.add_box(offset - 0.07, 0.14, -4.0, offset + 0.07, 0.24, 4.0, "steel_gray")
+        m.add_box(-4.0, 0.14, offset - 0.07, 4.0, 0.24, offset + 0.07, "steel_gray")
+    models.append(m)
+
+    # 205. Rail Station Freight Depot (connecting warehouse + rail)
+    m = ObjMesh("205_rail_station_freight_depot")
+    add_lot_pad(m, "asphalt_light")
+    # Rail siding along +Z edge
+    for rz in (2.35, 3.35):
+        m.add_box(-4.0, 0.10, rz - 0.07, 4.0, 0.22, rz + 0.07, "steel_gray")
+    for rx in range(-3, 4):
+        m.add_box(rx - 0.12, 0.10, 2.05, rx + 0.12, 0.14, 3.65, "wood_brown")
+    # Loading platform & freight warehouse
+    m.add_box(-3.6, 0.10, -3.4, 3.6, 0.75, 1.75, "concrete_sidewalk")
+    m.add_box(-3.3, 0.75, -3.1, 3.3, 4.6, 1.15, "brick_brown")
+    m.add_gable_roof(-3.5, -3.2, 3.5, 1.35, 4.6, 6.2, "roof_slate", "x")
+    # Loading bay doors
+    for dx in (-2.1, 0.0, 2.1):
+        m.add_box(dx - 0.65, 0.75, 1.15, dx + 0.65, 2.9, 1.21, "hazard_orange")
+    models.append(m)
+
+    return export_batch("batch_04b_clean_transit", models, write_files=write_files)
 
 
 if __name__ == "__main__":
@@ -1026,3 +1109,4 @@ if __name__ == "__main__":
     build_batch_3()
     build_batch_4()
     build_batch_5()
+    build_batch_4b()
