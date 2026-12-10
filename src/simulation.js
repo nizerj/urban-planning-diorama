@@ -8,12 +8,15 @@ import {
 } from './power.js';
 import {
   CommodityLedger,
+  TILE_BUILD_COSTS,
   computeMaterialsAndGoodsStep,
   computeMunicipalBudgetStep,
   computeWaterStep,
 } from './economy.js';
 
 const ZONE_TYPES = new Set(['residential', 'commercial', 'industrial', 'warehouse']);
+const TELEMETRY_WINDOW = 240;
+const EVENT_LOG_LIMIT = 200;
 const ORTHOGONAL_OFFSETS = [
   [1, 0],
   [-1, 0],
@@ -224,7 +227,7 @@ export function computeRoadAccessibility(grid) {
  * Each tick represents 1 simulated hour (24 ticks = 1 day).
  */
 export class ColonySimulation {
-  constructor({ grid, seed = 2026, ticksPerDay = 24, initialCredits = 1000 } = {}) {
+  constructor({ grid, seed = 2026, ticksPerDay = 24, initialCredits = 1000, scenarioId = 'custom' } = {}) {
     if (!(grid instanceof CityGrid)) {
       throw new Error('ColonySimulation requires a CityGrid instance');
     }
@@ -233,6 +236,7 @@ export class ColonySimulation {
     this.rng = new DeterministicRng(this.seed);
     this.ticksPerDay = ticksPerDay;
     this.tickCount = 0;
+    this.scenarioId = scenarioId;
 
     const initialCapacities = this.computeCapacities();
     this.batteryStoredMwh = Number((initialCapacities.batteryCapacityMwh * 0.5).toFixed(3));
@@ -271,6 +275,107 @@ export class ColonySimulation {
 
     this.lastSummary = this.evaluateEnvironment(0);
     this.history = [this.snapshotSummary()];
+    this.telemetry = [this.#buildTelemetryPoint()];
+    this.events = [];
+    this.eventState = {
+      inBrownout: false,
+      lastBrownoutLogTick: -999,
+      inDeficit: false,
+      lastDeficitLogTick: -999,
+      lastGrowthPop: this.population,
+      lastGrowthLogTick: -999,
+    };
+  }
+
+  #buildTelemetryPoint() {
+    const caps = this.computeCapacities();
+    const batPct =
+      caps.batteryCapacityMwh > 0
+        ? Number(((this.batteryStoredMwh / caps.batteryCapacityMwh) * 100).toFixed(1))
+        : 0;
+    return {
+      tick: this.tickCount,
+      supplyMw: Number((this.lastSummary?.generationMw ?? 0).toFixed(2)),
+      demandMw: Number((this.lastSummary?.demandMw ?? 0).toFixed(2)),
+      batterySocPct: batPct,
+      treasury: Number(this.municipalCredits.toFixed(1)),
+      population: this.population,
+      happinessPct: Number((this.happiness * 100).toFixed(1)),
+    };
+  }
+
+  #pushEvent(category, severity, message) {
+    this.events.push({
+      tick: this.tickCount,
+      day: Math.floor(this.tickCount / this.ticksPerDay) + 1,
+      hour: this.tickCount % this.ticksPerDay,
+      category,
+      severity,
+      message,
+    });
+    if (this.events.length > EVENT_LOG_LIMIT) {
+      this.events.shift();
+    }
+  }
+
+  buildTile(x, y, type, level = 1) {
+    if (!Number.isInteger(x) || !Number.isInteger(y)) {
+      throw new RangeError(`Tile coordinates must be integers, got (${x}, ${y})`);
+    }
+    if (!this.grid.inBounds(x, y)) {
+      throw new RangeError(`Coordinates (${x}, ${y}) out of bounds for ${this.grid.width}x${this.grid.height}`);
+    }
+    if (typeof type !== 'string' || !TILE_DEFS[type]) {
+      throw new Error(`Invalid tile type: ${type}`);
+    }
+    const parsedLevel = level === undefined || level === null ? 1 : Number(level);
+    if (!Number.isFinite(parsedLevel)) {
+      throw new RangeError(`Invalid tile level: ${level}`);
+    }
+    const resolvedLevel = Math.max(1, Math.min(3, Math.trunc(parsedLevel)));
+
+    const existing = this.grid.getTile(x, y);
+    const samePlacement = existing.type === type && existing.level === resolvedLevel;
+    const unitCost = TILE_BUILD_COSTS[type] ?? 0;
+    const buildCost = samePlacement ? 0 : unitCost * resolvedLevel;
+
+    const tile = this.grid.setTile(x, y, type, resolvedLevel);
+    if (buildCost > 0) {
+      this.municipalCredits -= buildCost;
+      this.ledger.recordTick('municipalCredits', {
+        produced: 0,
+        consumed: buildCost,
+        losses: 0,
+        expectedClosing: this.municipalCredits,
+      });
+    }
+
+    this.refreshAccessibility();
+    const conservation = this.ledger.verifyConservation();
+    if (this.lastSummary) {
+      this.lastSummary.ledgerConservation = conservation;
+      this.lastSummary.accessibility = {
+        commuteScore: this.lastAccessibility.commuteScore,
+        freightScore: this.lastAccessibility.freightScore,
+        roadConnectivityRatio: this.lastAccessibility.roadConnectivityRatio,
+        overallScore: this.lastAccessibility.overallScore,
+        connectedZoneCount: this.lastAccessibility.connectedZoneCount,
+        totalZoneCount: this.lastAccessibility.totalZoneCount,
+      };
+    }
+    if (this.telemetry.length > 0) {
+      this.telemetry[this.telemetry.length - 1] = this.#buildTelemetryPoint();
+    }
+
+    if (!samePlacement && ZONE_TYPES.has(type)) {
+      this.#pushEvent(
+        'growth',
+        'ok',
+        `New ${TILE_DEFS[type].label} (L${resolvedLevel}) developed at (${x}, ${y})`
+      );
+    }
+
+    return { tile, buildCost, conservation };
   }
 
   #computeInitialHappiness(caps) {
@@ -292,6 +397,7 @@ export class ColonySimulation {
     let jobsCapacity = 0;
     let hydroLevels = 0;
     let warehouseLevels = 0;
+    let waterPumpLevels = 0;
 
     for (const tile of this.grid.tiles) {
       const def = TILE_DEFS[tile.type];
@@ -303,9 +409,11 @@ export class ColonySimulation {
       jobsCapacity += def.jobs * scale;
       if (tile.type === 'hydro') hydroLevels += scale;
       if (tile.type === 'warehouse') warehouseLevels += scale;
+      if (tile.type === 'water_pump') waterPumpLevels += scale;
     }
 
-    const cleanWaterCapacityM3 = 200 + hydroLevels * 150 + warehouseLevels * 50;
+    const cleanWaterCapacityM3 =
+      200 + hydroLevels * 150 + warehouseLevels * 50 + waterPumpLevels * 100;
     const rawMaterialsCapacity = Math.max(120, goodsCapacity);
 
     return {
@@ -491,6 +599,7 @@ export class ColonySimulation {
       0.15 * preEmploymentRatio;
     this.happiness = Number(Math.max(0, Math.min(1, rawHappiness)).toFixed(4));
 
+    const prevPopulation = this.population;
     const targetPop = Math.round(
       caps.housingCapacity * (0.45 + 0.35 * this.happiness + 0.2 * powerAvailability)
     );
@@ -596,6 +705,66 @@ export class ColonySimulation {
     if (this.history.length > 72) {
       this.history.shift();
     }
+
+    this.telemetry.push(this.#buildTelemetryPoint());
+    if (this.telemetry.length > TELEMETRY_WINDOW) {
+      this.telemetry.shift();
+    }
+
+    if (dispatch.loadSheddingActive) {
+      if (!this.eventState.inBrownout || this.tickCount - this.eventState.lastBrownoutLogTick >= 12) {
+        const shedTiers = ['industrial', 'commercial', 'residential', 'essential'].filter(
+          (t) => dispatch.tiers[t].shedMw > 1e-6
+        );
+        const tierLabel = shedTiers.length > 0 ? ` (shed: ${shedTiers.join(', ')})` : '';
+        this.#pushEvent(
+          'brownout',
+          'bad',
+          `Grid brownout: -${dispatch.shortfallMw.toFixed(1)} MW shortfall${tierLabel}`
+        );
+        this.eventState.inBrownout = true;
+        this.eventState.lastBrownoutLogTick = this.tickCount;
+      }
+    } else if (this.eventState.inBrownout) {
+      this.#pushEvent('brownout', 'ok', 'Grid power stabilized; brownout cleared');
+      this.eventState.inBrownout = false;
+    }
+
+    if (budget.netBudget < -1e-6 || this.municipalCredits < 0) {
+      if (!this.eventState.inDeficit || this.tickCount - this.eventState.lastDeficitLogTick >= 12) {
+        const sev = this.municipalCredits < 0 ? 'bad' : 'warn';
+        this.#pushEvent(
+          'deficit',
+          sev,
+          `Budget deficit: ${budget.netBudget.toFixed(1)} cr/h (treasury ${Math.round(this.municipalCredits)} cr)`
+        );
+        this.eventState.inDeficit = true;
+        this.eventState.lastDeficitLogTick = this.tickCount;
+      }
+    } else if (this.eventState.inDeficit) {
+      this.#pushEvent(
+        'deficit',
+        'ok',
+        `Municipal budget returned to surplus (+${budget.netBudget.toFixed(1)} cr/h)`
+      );
+      this.eventState.inDeficit = false;
+    }
+
+    if (this.population > prevPopulation) {
+      const popGain = this.population - this.eventState.lastGrowthPop;
+      if (popGain >= 4 || this.tickCount - this.eventState.lastGrowthLogTick >= 12) {
+        const delta = this.population - this.eventState.lastGrowthPop;
+        this.#pushEvent(
+          'growth',
+          'ok',
+          `Zones growing: population reached ${this.population} (${delta >= 0 ? '+' : ''}${delta})`
+        );
+        this.eventState.lastGrowthPop = this.population;
+        this.eventState.lastGrowthLogTick = this.tickCount;
+      }
+    } else if (this.population < this.eventState.lastGrowthPop) {
+      this.eventState.lastGrowthPop = this.population;
+    }
   }
 
   snapshotSummary() {
@@ -625,6 +794,7 @@ export class ColonySimulation {
 
   exportState() {
     return {
+      scenarioId: this.scenarioId,
       seed: this.seed,
       ticksPerDay: this.ticksPerDay,
       tickCount: this.tickCount,
@@ -655,6 +825,8 @@ export class ColonySimulation {
       grid: this.grid.toJSON(),
       summary: this.snapshotSummary(),
       history: this.history,
+      telemetry: this.telemetry,
+      events: this.events,
     };
   }
 }

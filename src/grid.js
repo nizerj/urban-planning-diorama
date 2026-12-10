@@ -5,7 +5,7 @@
 export const TILE_DEFS = Object.freeze({
   empty: {
     type: 'empty',
-    label: 'Empty Land',
+    label: 'Park / Empty',
     color: '#1e293b',
     powerMw: 0,
     goodsDelta: 0,
@@ -134,6 +134,18 @@ export const TILE_DEFS = Object.freeze({
     storageMwh: 0,
     maxRateMw: 0,
     goodsCapacity: 120,
+  },
+  water_pump: {
+    type: 'water_pump',
+    label: 'Water Pump',
+    color: '#0ea5e9',
+    powerMw: -1.0,
+    goodsDelta: 0,
+    housing: 0,
+    jobs: 2,
+    storageMwh: 0,
+    maxRateMw: 0,
+    goodsCapacity: 0,
   },
 });
 

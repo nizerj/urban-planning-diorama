@@ -3,67 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Civic Grid Colony — Clean-Grid & Logistics Inspector</title>
+  <title>Civic Grid Colony — Clean-Grid City Builder</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div>
-      <h1>Civic Grid Colony</h1>
-      <span id="colonyName" class="subtitle">Loading...</span>
-    </div>
-    <div class="controls">
-      <button id="step1Btn">+1 Hour</button>
-      <button id="step6Btn">+6 Hours</button>
-      <button id="step24Btn">+24 Hours</button>
-      <button id="playBtn">Play</button>
-      <button id="resetBtn" class="secondary">Reset Map</button>
-    </div>
-  </header>
+  <div id="appRoot" class="hud-shell">
+    <!-- Full-Viewport High-DPI 2.5D Isometric Canvas -->
+    <main class="viewport" id="viewportStage">
+      <canvas id="gridCanvas" aria-label="Civic Grid Colony 2.5D isometric city map"></canvas>
+    </main>
 
-  <main class="layout">
-    <section class="canvas-panel">
-      <div class="toolbar">
-        <label>
-          Paint Tile:
-          <select id="brushType"></select>
-        </label>
-        <label>
-          Level:
-          <select id="brushLevel">
-            <option value="1">Lv 1</option>
-            <option value="2">Lv 2</option>
-            <option value="3">Lv 3</option>
-          </select>
-        </label>
-        <span id="hoverInfo" class="muted">Click a tile to inspect or paint</span>
+    <!-- Top HUD Telemetry & Speed Bar -->
+    <header class="hud-topbar glass-panel">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-text">
+          <h1>Civic Grid Colony</h1>
+          <span id="colonyName" class="brand-sub">Loading colony...</span>
+        </div>
       </div>
-      <canvas id="gridCanvas" width="768" height="576"></canvas>
-      <div id="legend" class="legend"></div>
-    </section>
 
-    <aside class="sidebar">
-      <section class="card">
-        <h2>Clock & Demographics</h2>
-        <div class="stat-grid" id="clockStats"></div>
+      <div class="scenario-controls" role="group" aria-label="Scenario and Seed Controls">
+        <select id="scenarioSelect" class="hud-select" aria-label="Select Scenario" title="Select colony scenario"></select>
+        <label class="seed-field" title="Deterministic PRNG seed">
+          <span>Seed</span>
+          <input id="seedInput" type="number" min="0" step="1" value="2026" aria-label="Simulation Seed" />
+        </label>
+        <button type="button" class="determinism-badge" id="determinismBadge" title="SHA-256 deterministic replay hash at 500 ticks (click to verify)">
+          <span class="det-dot" aria-hidden="true"></span>
+          <span class="det-label">Determinism</span>
+          <code id="determinismHash">...</code>
+        </button>
+      </div>
+
+      <div class="kpi-strip" role="region" aria-label="Colony Telemetry">
+        <div class="kpi-pill" title="Municipal Credits & Net Hourly Budget">
+          <span class="kpi-label">Treasury</span>
+          <strong class="kpi-value" id="kpiTreasury">--</strong>
+          <span class="kpi-sub" id="kpiTreasuryDelta">--</span>
+        </div>
+
+        <div class="kpi-pill" title="Net Power Balance (Generation minus Demand)">
+          <span class="kpi-label">Net Power</span>
+          <strong class="kpi-value" id="kpiNetPower">--</strong>
+          <span class="kpi-sub" id="kpiPowerGenDemand">--</span>
+        </div>
+
+        <div class="kpi-pill" title="Grid Battery State of Charge">
+          <span class="kpi-label">Battery SoC</span>
+          <strong class="kpi-value" id="kpiBattery">--</strong>
+          <div class="kpi-bar"><span id="kpiBatteryFill" style="width: 0%"></span></div>
+        </div>
+
+        <div class="kpi-pill" title="Clean Water Supply Coverage">
+          <span class="kpi-label">Water</span>
+          <strong class="kpi-value" id="kpiWater">--</strong>
+          <span class="kpi-sub" id="kpiWaterSub">--</span>
+        </div>
+
+        <div class="kpi-pill" title="Resident Population & Housing Capacity">
+          <span class="kpi-label">Population</span>
+          <strong class="kpi-value" id="kpiPopulation">--</strong>
+          <span class="kpi-sub" id="kpiPopCap">--</span>
+        </div>
+
+        <div class="kpi-pill" title="Colony Livability & Happiness Index">
+          <span class="kpi-label">Happiness</span>
+          <strong class="kpi-value" id="kpiHappiness">--</strong>
+          <span class="kpi-sub" id="kpiJobsRatio">--</span>
+        </div>
+
+        <div class="kpi-pill kpi-clock" title="Simulation Day, Hour, Tick, and Weather">
+          <span class="kpi-label" id="kpiDayPhase">Clock</span>
+          <strong class="kpi-value" id="kpiClock">Day 1 · 00:00</strong>
+          <span class="kpi-sub" id="kpiTickWeather">Tick 0</span>
+        </div>
+      </div>
+
+      <div class="speed-controls" role="group" aria-label="Simulation Speed Controls">
+        <button type="button" class="speed-btn active" data-speed="0" id="pauseBtn" title="Pause simulation (P)">Pause</button>
+        <button type="button" class="speed-btn" data-speed="1" id="speed1Btn" title="1x speed (1 hr/s)">1x</button>
+        <button type="button" class="speed-btn" data-speed="5" id="speed5Btn" title="5x speed (5 hr/s)">5x</button>
+        <button type="button" class="speed-btn" data-speed="20" id="speed20Btn" title="20x speed (20 hr/s)">20x</button>
+        <button type="button" class="action-btn" id="step24Btn" title="Advance 24 simulated hours">+24h</button>
+        <button type="button" class="action-btn secondary" id="resetBtn" title="Reset scenario with current seed">Reset</button>
+      </div>
+    </header>
+
+    <!-- Left Floating Overlay Lenses, Event Log & Camera -->
+    <aside class="hud-left">
+      <section class="glass-panel lens-panel" aria-label="Data Overlay Lenses">
+        <div class="panel-heading">Data Lenses</div>
+        <div class="lens-buttons" id="lensButtons">
+          <button type="button" class="lens-btn active" data-lens="default">
+            <span class="lens-dot lens-default"></span>Default
+          </button>
+          <button type="button" class="lens-btn" data-lens="power">
+            <span class="lens-dot lens-power"></span>Power Load
+          </button>
+          <button type="button" class="lens-btn" data-lens="access">
+            <span class="lens-dot lens-access"></span>Road / Freight Access
+          </button>
+          <button type="button" class="lens-btn" data-lens="value">
+            <span class="lens-dot lens-value"></span>Land Value / Happiness
+          </button>
+          <button type="button" class="lens-btn" data-lens="zoning">
+            <span class="lens-dot lens-zoning"></span>Zoning
+          </button>
+        </div>
+        <div class="lens-legend" id="lensLegend"></div>
       </section>
 
-      <section class="card">
-        <h2>Clean Power Balance</h2>
-        <div class="stat-grid" id="powerStats"></div>
+      <section class="glass-panel event-log-panel" aria-label="Colony Event Log">
+        <div class="inspector-header">
+          <span class="panel-heading">Event Log</span>
+          <span class="event-count" id="eventCount">0</span>
+        </div>
+        <div id="eventLogList" class="event-log-list" role="log" aria-live="polite">
+          <p class="muted">No events recorded yet. Step simulation or build zones.</p>
+        </div>
       </section>
 
-      <section class="card">
-        <h2>Goods & Freight Balance</h2>
-        <div class="stat-grid" id="goodsStats"></div>
+      <div class="glass-panel camera-controls" aria-label="Camera Controls">
+        <button type="button" class="cam-btn" id="zoomOutBtn" title="Zoom Out (-)">-</button>
+        <button type="button" class="cam-btn cam-fit" id="resetViewBtn" title="Center & Fit Map">100%</button>
+        <button type="button" class="cam-btn" id="zoomInBtn" title="Zoom In (+)">+</button>
+        <span class="cam-hint" id="hoverCoordBadge">Ready</span>
+      </div>
+    </aside>
+
+    <!-- Right Floating Tile Inspector & Telemetry Drawer -->
+    <aside class="hud-right">
+      <section class="glass-panel inspector-panel" aria-label="Tile Inspector">
+        <div class="inspector-header">
+          <span class="panel-heading">Tile Inspector</span>
+          <button type="button" class="mini-btn hidden" id="unpinTileBtn" title="Return to hover tracking">Unpin</button>
+        </div>
+        <div id="tileInspector" class="inspector-body">
+          <p class="muted">Hover or click any tile on the map to inspect grid telemetry.</p>
+        </div>
       </section>
 
-      <section class="card">
-        <h2>Selected Tile</h2>
-        <div id="tileInspector" class="inspector muted">None selected</div>
+      <section class="glass-panel telemetry-panel" aria-label="Grid Telemetry">
+        <div class="inspector-header">
+          <span class="panel-heading">Telemetry (240h)</span>
+          <button type="button" class="mini-btn" id="toggleTelemetryBtn">Hide</button>
+        </div>
+        <div id="telemetryBody" class="telemetry-body">
+          <div class="sparkline-stack" id="sparklineStack">
+            <div class="spark-card">
+              <div class="spark-header">
+                <span class="spark-title">Supply vs Demand (MW)</span>
+                <span class="spark-val" id="sparkPowerVal">--</span>
+              </div>
+              <svg id="sparkPower" class="spark-svg" viewBox="0 0 240 42" preserveAspectRatio="none" aria-label="Supply vs demand sparkline"></svg>
+            </div>
+
+            <div class="spark-card">
+              <div class="spark-header">
+                <span class="spark-title">Battery SoC (%)</span>
+                <span class="spark-val" id="sparkBatteryVal">--</span>
+              </div>
+              <svg id="sparkBattery" class="spark-svg" viewBox="0 0 240 36" preserveAspectRatio="none" aria-label="Battery state of charge sparkline"></svg>
+            </div>
+
+            <div class="spark-card">
+              <div class="spark-header">
+                <span class="spark-title">Treasury (cr)</span>
+                <span class="spark-val" id="sparkTreasuryVal">--</span>
+              </div>
+              <svg id="sparkTreasury" class="spark-svg" viewBox="0 0 240 36" preserveAspectRatio="none" aria-label="Treasury sparkline"></svg>
+            </div>
+
+            <div class="spark-card">
+              <div class="spark-header">
+                <span class="spark-title">Population</span>
+                <span class="spark-val" id="sparkPopulationVal">--</span>
+              </div>
+              <svg id="sparkPopulation" class="spark-svg" viewBox="0 0 240 36" preserveAspectRatio="none" aria-label="Population sparkline"></svg>
+            </div>
+
+            <div class="spark-card">
+              <div class="spark-header">
+                <span class="spark-title">Happiness (%)</span>
+                <span class="spark-val" id="sparkHappinessVal">--</span>
+              </div>
+              <svg id="sparkHappiness" class="spark-svg" viewBox="0 0 240 36" preserveAspectRatio="none" aria-label="Happiness sparkline"></svg>
+            </div>
+          </div>
+
+          <div class="telemetry-group">
+            <div class="telemetry-title">Clean Power Dispatch</div>
+            <div class="stat-grid" id="powerStats"></div>
+          </div>
+          <div class="telemetry-group">
+            <div class="telemetry-title">Water, Freight &amp; Budget</div>
+            <div class="stat-grid" id="logisticsStats"></div>
+          </div>
+        </div>
       </section>
     </aside>
-  </main>
+
+    <!-- Bottom Interactive Build-Brush Dock -->
+    <footer class="hud-brushbar glass-panel" aria-label="Build Brush Toolbar">
+      <div class="brush-meta">
+        <button type="button" class="brush-btn inspect-btn active" data-brush="__inspect__" id="inspectToolBtn" title="Inspect & Pan (Esc)">
+          <span class="brush-swatch swatch-inspect"></span>
+          <span class="brush-label">Inspect / Pan</span>
+        </button>
+
+        <div class="level-picker" role="group" aria-label="Tile Upgrade Level">
+          <span class="level-label">Tier</span>
+          <button type="button" class="lvl-btn active" data-level="1">L1</button>
+          <button type="button" class="lvl-btn" data-level="2">L2</button>
+          <button type="button" class="lvl-btn" data-level="3">L3</button>
+        </div>
+      </div>
+
+      <div class="brush-palette" id="brushPalette" role="group" aria-label="Tile Brushes"></div>
+    </footer>
+  </div>
 
   <script type="module" src="/app.js"></script>
 </body>

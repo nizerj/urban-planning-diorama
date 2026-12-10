@@ -25,6 +25,22 @@ export const TILE_UPKEEP_RATES = Object.freeze({
   hydro: 1.4,
   battery: 0.9,
   warehouse: 1.1,
+  water_pump: 0.75,
+});
+
+export const TILE_BUILD_COSTS = Object.freeze({
+  empty: 0,
+  road: 5,
+  rail: 12,
+  residential: 25,
+  commercial: 35,
+  industrial: 45,
+  solar: 40,
+  wind: 45,
+  hydro: 90,
+  battery: 55,
+  warehouse: 40,
+  water_pump: 35,
 });
 
 const UPKEEP_GROUP = Object.freeze({
@@ -35,6 +51,7 @@ const UPKEEP_GROUP = Object.freeze({
   hydro: 'power',
   battery: 'power',
   warehouse: 'logistics',
+  water_pump: 'logistics',
   residential: 'civicZones',
   commercial: 'civicZones',
   industrial: 'civicZones',
@@ -191,6 +208,8 @@ export function computeWaterStep({
     const powerRatio = tilePowerRatios ? (tilePowerRatios[i] ?? 1) : 1;
     if (tile.type === 'hydro') {
       hydroWaterM3 += 25 * tile.level * (0.4 + 0.6 * powerRatio);
+    } else if (tile.type === 'water_pump') {
+      hydroWaterM3 += 30 * tile.level * (0.25 + 0.75 * powerRatio);
     } else if (tile.type === 'residential') {
       zoneWaterDemandM3 += 0.6 * tile.level;
     } else if (tile.type === 'commercial') {

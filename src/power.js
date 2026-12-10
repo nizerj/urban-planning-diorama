@@ -17,6 +17,7 @@ const TILE_LOAD_TIER = Object.freeze({
   road: 'essential',
   rail: 'essential',
   warehouse: 'essential',
+  water_pump: 'essential',
   residential: 'residential',
   commercial: 'commercial',
   industrial: 'industrial',
