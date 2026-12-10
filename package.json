@@ -1,0 +1,15 @@
+{
+  "name": "civic-grid-colony",
+  "version": "0.1.0",
+  "description": "Deterministic city and colony logistics, clean-grid power dispatch, and zoning simulation engine.",
+  "type": "module",
+  "main": "src/simulation.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT"
+}

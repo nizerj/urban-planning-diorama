@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Grid Colony — Clean-Grid & Logistics Inspector</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Civic Grid Colony</h1>
+      <span id="colonyName" class="subtitle">Loading...</span>
+    </div>
+    <div class="controls">
+      <button id="step1Btn">+1 Hour</button>
+      <button id="step6Btn">+6 Hours</button>
+      <button id="step24Btn">+24 Hours</button>
+      <button id="playBtn">Play</button>
+      <button id="resetBtn" class="secondary">Reset Map</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="canvas-panel">
+      <div class="toolbar">
+        <label>
+          Paint Tile:
+          <select id="brushType"></select>
+        </label>
+        <label>
+          Level:
+          <select id="brushLevel">
+            <option value="1">Lv 1</option>
+            <option value="2">Lv 2</option>
+            <option value="3">Lv 3</option>
+          </select>
+        </label>
+        <span id="hoverInfo" class="muted">Click a tile to inspect or paint</span>
+      </div>
+      <canvas id="gridCanvas" width="768" height="576"></canvas>
+      <div id="legend" class="legend"></div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="card">
+        <h2>Clock & Demographics</h2>
+        <div class="stat-grid" id="clockStats"></div>
+      </section>
+
+      <section class="card">
+        <h2>Clean Power Balance</h2>
+        <div class="stat-grid" id="powerStats"></div>
+      </section>
+
+      <section class="card">
+        <h2>Goods & Freight Balance</h2>
+        <div class="stat-grid" id="goodsStats"></div>
+      </section>
+
+      <section class="card">
+        <h2>Selected Tile</h2>
+        <div id="tileInspector" class="inspector muted">None selected</div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
