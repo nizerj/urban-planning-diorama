@@ -26,18 +26,3 @@ Run the unit test suite:
 ```bash
 npm test
 ```
-
-## Remaining 8+ Hour Roadmap (Hard Problem / C2)
-
-The baseline implements aggregate tile sums. The full engineering target replaces aggregate balances with spatial network solvers:
-
-1. **Multi-Commodity Supply-Chain & Road/Rail Max-Flow Solver**: Spatial pathfinding and capacity-constrained freight routing for 10,000+ autonomous agents and freight shipments across road and rail graphs.
-2. **Nodal Power-Grid Dispatch**: Topological bus/branch power dispatch with transformer capacity limits, optimal battery charge/discharge scheduling, and tiered brownout priority across critical infrastructure.
-3. **Commute-Time & Land-Value Zoning Growth Model**: Dynamic zone level transitions driven by multi-hop commute latency, depot access, and local grid reliability.
-4. **100-Year Deterministic Replay Verification**: Zero-allocation fixed-point tick loop verified for byte-identical replay over 876,000 ticks (100 simulated years).
-
-### Done When
-
-- 10,000+ active agents and multi-commodity freight flows route over a 128x128 road/rail graph at <= 16 ms/tick on 4 CPU cores.
-- Nodal power-grid dispatch enforces line capacity limits and brownout priority tiers across 24-hour battery schedules with zero unmodeled energy leaks.
-- 100-year replay (`876,000` ticks) produces a byte-identical state hash across independent runs.
